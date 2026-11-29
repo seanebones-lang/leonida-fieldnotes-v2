@@ -341,3 +341,63 @@ zero app console errors (the only error-class entries were the sandbox's
 ERR_TUNNEL photo-proxy fetches, one QA-stub blob artifact, and Cloudflare
 challenge-platform POSTs 405ing against the GET-only test proxy — all artifacts
 of the test rig, none from the app).
+
+## Phase 1 desk pass — Neon roadmap fixes (built locally 2026-11-28, NOT published)
+
+Built from Neon's roadmap Phase 1 desk items. Every factual claim was
+source-checked before a page changed; verdicts and sources live in
+research/trophy-source-check-2026-11-28.md and
+research/codes-expansion-2026-11-28.md. Excluded per Sean's decisions:
+Rockstar poster map toggle kept; Premium link kept.
+
+1. **Trophy roadmap** — all 4 Neon claims verified TRUE against PowerPyx +
+   independent guides and fixed: A Long Road = 100% completion (not story);
+   WAiNK row = 100 locations of 108 (separate from vehicle scans); stunts
+   row = 397 total (130 jumps / 202 bridges / 40 knife / 25 base), 300
+   needed; vehicles row = 200 discovered by WAiNK scan of 277 (not owned).
+   The Balcony Meditation card stays DISPUTED, updated with PowerPyx's
+   current 0-missable position vs KeenGamer/Checkpoint "not settled".
+2. **Codes** — dist/data/codes.json grew 7 → 49 tiered entries (34
+   confirmed multi-source, 12 reported single-source, 3 disputed incl.
+   Saber 1122/1965 and Firewatch 69185/691865) and gained all 61
+   milestone-gated cheats (count corroborated by Tracker.gg, RockstarSpy,
+   KeenGamer, GameX; inputs tiered 21 confirmed per RockstarSpy's audit /
+   40 reported). Neon's "Kingpin Bowling 0330" was found in NO source and
+   rejected. /codes/ rebuilt with two sections: Safe & Door Codes
+   (click-to-reveal) and Cheat Codes, plus the key-items table. The in-app
+   Story & crime codes tab picks up the new safe codes automatically
+   (app.js unchanged).
+3. **Patch tracker** — Xbox build label 1.0.2.2 for 01.002.002 added; the
+   unpatched exploit is named (Apollo Aggregates Red Barn loot-respawn,
+   multi-outlet REPORTED, upgraded from single-source); the Chapter 3
+   Missing Persons / Jason-greyed-out softlock added as REPORTED with the
+   player workaround; 30 FPS lock stated; and the page now records that
+   NO follow-up patch or Rockstar acknowledgment existed as of 28 Nov
+   (the viral 25 Nov performance-patch claim was checked and found fake;
+   one single-source X report of a patch in the works is labelled as such).
+4. **Missables** — chapter-saves entry updated: 01.002.002 officially fixed
+   the launch autosave problems (manual saves still the protection).
+   Added, both multi-source CONFIRMED: Irredeemable Criminal Profile
+   (permanent, non-trophy) and Pilot Pete's Jason-only Chapter 4 chain
+   (character-locked, not missable). Items 11 → 13.
+5. **Mission pages** — build-phase3.mjs rendered the raw boolean
+   `ponr: true` as `<td>true</td>` on the 2 PONR mission pages; now renders
+   human text. Verified: 0 of 96 mission pages contain a raw boolean fact
+   row; the app dialog already rendered human text and was untouched.
+
+Builders: scripts/build-phase1.mjs (codes section), scripts/build-phase3.mjs
+(trophy, patch tracker, changelog, mission facts). Rebuilt phase1 → phase2
+→ phase3, restamped via prepare-offline.mjs.
+**New local cache stamp: leonida-fieldnotes-fbd861974222c599** (was
+3953f3dda2312418 live). premium.js sha256 b2a37edc… and community.json
+a6ddcb11… byte-identical; notebook key/shape untouched.
+
+QA: all 363 sitemap routes 200 locally; qa-phase3.mjs full pass (nav,
+rail, core, export/import checksum, QR, transfer, deep link — only
+test-rig artifacts: ERR_TUNNEL photo-proxy noise + one QA-stub blob);
+qa-phase2.mjs pass; qa-phase1.mjs pass on a fresh profile (tick writes +
+persists, notebook shape = same 10 keys, schemaVersion 1; note the script
+needs an external server on :8931 and its persisted .qa-profile makes
+repeat runs toggle ticks off — run it fresh). node --check passes on
+app.js and premium.js. NOT published, NOT pushed — awaiting main-agent
+verification and the standing publish route.

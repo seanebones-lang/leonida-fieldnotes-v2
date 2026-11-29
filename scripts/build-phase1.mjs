@@ -136,14 +136,26 @@ ${t.sources.map(s => `<p>Source: <a href="${esc(s.url)}" rel="noopener">${esc(s.
 /* ---------- codes ---------- */
 await mkdir(new URL('dist/codes', root), { recursive: true });
 {
-  const codeRows = codes.codes.map(c => `<tr><td><strong>${esc(c.name)}</strong> ${tierBadge(c.tier)}<div>${esc(c.context)}</div><div class="meta">Source: <a href="${esc(c.source.url)}" rel="noopener">${esc(c.source.title)}</a> — ${esc(c.source.author)}</div></td><td>${c.code ? `<span class="code">${esc(c.code)}</span>` : esc(c.kind === 'randomised' ? 'Randomised per visit' : 'Disputed — see notes')}</td></tr>`).join('\n');
+  const reveal = c => c.code ? `<details><summary>Reveal code</summary><span class="code">${esc(c.code)}</span></details>` : esc(c.kind === 'randomised' ? 'Randomised per visit' : 'Disputed — see notes');
+  const codeRows = codes.codes.map(c => `<tr><td><strong>${esc(c.name)}</strong> ${tierBadge(c.tier)}<div>${esc(c.context)}</div><div class="meta">Source: <a href="${esc(c.source.url)}" rel="noopener">${esc(c.source.title)}</a> — ${esc(c.source.author)}</div></td><td>${reveal(c)}</td></tr>`).join('\n');
   const itemRows = codes.keyItems.map(k => `<tr><td><strong>${esc(k.name)}</strong> ${tierBadge(k.tier)}<div>${esc(k.effect)}</div><div class="meta">Source: <a href="${esc(k.source.url)}" rel="noopener">${esc(k.source.title)}</a> — ${esc(k.source.author)}</div></td><td>${esc(k.unlock)}</td></tr>`).join('\n');
+  const cheatCats = [...new Set(codes.cheats.map(c => c.category))];
+  const cheatSections = cheatCats.map(cat => {
+    const rows = codes.cheats.filter(c => c.category === cat).map(c => `<tr><td><strong>${esc(c.name)}</strong> ${tierBadge(c.tier)}<div>${esc(c.effect)}</div><div class="meta">Unlock: ${esc(c.unlock)}</div></td><td><span class="code" style="font-size:17px;letter-spacing:.08em">${esc(c.input)}</span></td></tr>`).join('\n');
+    return `<h3>${esc(cat)} (${codes.cheats.filter(c => c.category === cat).length})</h3>\n<table><tr><th>Cheat</th><th>D-pad input</th></tr>${rows}</table>`;
+  }).join('\n');
+  const cheatSources = (codes.cheatsSources || []).map(s => `<p>Source: <a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a> — ${esc(s.author)}</p>`).join('\n');
   const body = `<p>${esc(codes.intro)} Checked ${esc(codes.checked)}.</p>
-<h2>Fixed codes</h2>
+<h2>Safe &amp; door codes</h2>
+<p class="meta">Codes are hidden behind a reveal so a glance at this page doesn't spoil a puzzle you wanted to solve. Confirmed = two or more independent guides agree digit for digit. Reported = one source so far. Disputed = guides print different numbers; both are shown.</p>
 <table><tr><th>Code for</th><th>Code</th></tr>${codeRows}</table>
+<h2>Cheat codes — all 61, milestone-gated</h2>
+<p>${esc(codes.cheatsIntro)}</p>
+${cheatSections}
+${cheatSources}
 <h2>Key items — the tools that open the game</h2>
 <table><tr><th>Item</th><th>Unlocks</th></tr>${itemRows}</table>`;
-  const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'GTA 6 fixed codes and key items', itemListElement: codes.codes.map((c, j) => ({ '@type': 'ListItem', position: j + 1, name: c.name })) };
-  await out('codes/index.html', page({ title: 'GTA 6 Codes & Key Items — Fixed Codes, Randomised Safes, Slim Jim, Key Cloner | Leonida Fieldnotes', desc: 'Every fixed GTA 6 keypad and safe code with its source and confidence tier, the codes that are honestly disputed or randomised, and the key items — Slim Jim, Snap Gun, Key Cloner, Dye Pack Jammer — with their unlock missions.', path: 'codes/index.html', prefix: '../', eyebrow: 'Leonida Fieldnotes · Keys & codes', h1: 'GTA 6 codes & key items', body, ld }));
+  const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'GTA 6 safe codes, door codes and cheat codes', itemListElement: [...codes.codes.map(c => c.name), ...codes.cheats.map(c => c.name)].map((n, j) => ({ '@type': 'ListItem', position: j + 1, name: n })) };
+  await out('codes/index.html', page({ title: 'GTA 6 Codes, Safe Codes & All 61 Cheat Codes — Tiered & Sourced | Leonida Fieldnotes', desc: 'Every fixed GTA 6 safe and door code with click-to-reveal and confidence tiers, plus all 61 milestone-gated cheat codes with unlock requirements and input tiers — and the key items with their unlock missions.', path: 'codes/index.html', prefix: '../', eyebrow: 'Leonida Fieldnotes · Keys & codes', h1: 'GTA 6 codes — safe codes, door codes & all 61 cheats', body, ld }));
 }
 console.log('Phase 1 static pages built.');

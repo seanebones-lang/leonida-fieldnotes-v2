@@ -96,7 +96,7 @@ for (const ch of missions.chapters) {
     const facts = [
       m.reward ? `<tr><th>Reward</th><td>${esc(m.reward)}</td></tr>` : '',
       m.unlocks ? m.unlocks.map(u => `<tr><th>Unlocks</th><td>${esc(u)}</td></tr>`).join('') : '',
-      m.ponr ? `<tr><th>Point of no return</th><td>${esc(m.ponr)}</td></tr>` : '',
+      m.ponr ? `<tr><th>Point of no return</th><td>Yes — this mission is a point of no return. Finish the missables tied to it first; content listed in the missables centre closes when it completes.</td></tr>` : '',
     ].join('');
     const brief = m.note
       ? `<h2>What happens — spoiler-gated</h2>
@@ -156,14 +156,14 @@ ${missions.sources.map(s => `<p>Source: <a href="${esc(s.url)}" rel="noopener">$
 <tr><th>Missable trophies</th><td>None confirmed — one disputed (Positive Mental Attitude, see Phase 1)</td></tr>
 <tr><th>Glitched trophies</th><td>0 reported</td></tr>
 <tr><th>Does difficulty affect trophies?</th><td>No — the game has no difficulty settings</td></tr>
-<tr><th>Hardest trophy</th><td>A Long Road — finish the story</td></tr>
+<tr><th>Hardest trophy</th><td>A Long Road — reach 100% completion (the story itself is covered by the chapter-completion trophies)</td></tr>
 <tr><th>Minimum playthroughs</th><td>1</td></tr>
 <tr><th>Release date</th><td>19 November 2026 (PS5 / Xbox Series)</td></tr>
 </table>
 <p class="meta">Header figures are the consensus of the published trophy guides cited at the bottom of this page, checked ${TODAY}. Where they disagree, this page says so instead of picking a winner.</p>
 <h2>Phase 1 — Story first (Prologue to Chapter 5, ~60–80 hours)</h2>
 <p>Play the story start to finish before grinding anything. GTA VI has no mission replay, so the habits matter more than the route: keep a save at every chapter start and before both points of no return (<a href="../missions/mission-tourist-trap.html">Tourist Trap</a> in Chapter 1, <a href="../missions/mission-checking-out.html">Checking Out</a> in Chapter 2) — the game gives you 15 manual save slots, and the <a href="../missables/">missables centre</a> lists everything that closes. Do hourglass (timed-availability) side missions when they appear. The reassurance from every trophy guide: <strong>missables do not block trophies or 100%</strong> — they close content, not the platinum.</p>
-<div class="card"><b>⚠ Disputed: Positive Mental Attitude (Lucia's balcony meditation)</b><span>PowerPyx's roadmap and KeenGamer both flag this trophy as <em>potentially missable</em> — the meditation interaction is only available during Chapter 1, so do it while you're there. NerdSnack's trophy list counts <em>zero</em> missable trophies. Status on this site: <strong>DISPUTED</strong>. The safe play costs two minutes: meditate on the balcony during Chapter 1. We're settling the question in-game and will update this page with the result either way.</span></div>
+<div class="card"><b>⚠ Disputed: Positive Mental Attitude (Lucia's balcony meditation)</b><span>KeenGamer flags this trophy as <em>potentially missable</em> — the balcony meditation is only offered during Chapter 1. PowerPyx's updated roadmap now counts <em>zero</em> missable trophies and states the Chapter 1 meditation has been confirmed <em>not</em> needed for this trophy (only 15 of 18 meditations are needed for 100%); CheckpointGuides and The Games Wiki still call the question not settled. Status on this site: <strong>DISPUTED</strong>. The safe play costs two minutes: meditate on the balcony during Chapter 1. We're settling the question in-game and will update this page with the result either way.</span></div>
 <h2>Phase 2 — The challenges (Chapters done, ~40–60 hours)</h2>
 <p>GTA VI has no gold medals and no hidden mission objectives. In their place: <strong>80 Challenges, of which 70 count toward 100%</strong> — including the range and race medals — plus the Criminal Profile and the relationship choices between Jason and Lucia. Work the challenge list from the in-game tracker; the map's notebook mirrors the same found/total counts per category.</p>
 <h2>Phase 3 — The collection tail (~50–80 hours)</h2>
@@ -172,10 +172,10 @@ ${missions.sources.map(s => `<p>Source: <a href="${esc(s.url)}" rel="noopener">$
 <tr><th>Set</th><th>In the world</th><th>Needed for 100%</th><th>Map</th></tr>
 <tr><td>Trading cards</td><td>480 (18 sets)</td><td>15 complete sets</td><td><a href="../categories/collectible.html">Collectibles</a></td></tr>
 <tr><td>Flamingos</td><td>125</td><td>100</td><td><a href="../categories/collectible.html">Collectibles</a></td></tr>
-<tr><td>WAiNK vehicle scans</td><td>108</td><td>100</td><td><a href="../categories/vehicle.html">Vehicles</a></td></tr>
-<tr><td>Stunt jumps</td><td>397</td><td>300</td><td><a href="../categories/landmark.html">Landmarks</a></td></tr>
+<tr><td>WAiNK locations scanned</td><td>108</td><td>100</td><td><a href="../categories/landmark.html">Landmarks</a></td></tr>
+<tr><td>Stunts (all types)</td><td>397 — 130 stunt jumps, 202 under-bridge flights, 40 knife flights, 25 base jumps</td><td>300, any mix</td><td><a href="../categories/landmark.html">Landmarks</a></td></tr>
 <tr><td>Animals photographed</td><td>255</td><td>100</td><td><a href="../categories/natural.html">Nature &amp; coast</a></td></tr>
-<tr><td>Vehicles owned</td><td>277 in the bestiary</td><td>200</td><td><a href="../categories/vehicle.html">Vehicles</a></td></tr>
+<tr><td>Vehicles discovered (WAiNK scans)</td><td>277 base models in the bestiary</td><td>200</td><td><a href="../categories/vehicle.html">Vehicles</a></td></tr>
 </table>
 <p>One warning that belongs in this phase: two trading cards inside the Starlet Motel in Port Gellhorn become unreachable after Chapter 2's Checking Out — the only collectibles with a hard deadline. They're on the <a href="../missables/">missables list</a>.</p>
 <h2>Timer-savers</h2>
@@ -189,7 +189,8 @@ ${missions.sources.map(s => `<p>Source: <a href="${esc(s.url)}" rel="noopener">$
 <p>Source: <a href="https://www.powerpyx.com/gta-6-grand-theft-auto-vI-trophy-guide-roadmap/" rel="noopener">GTA 6 Trophy Guide and Roadmap</a> — PowerPyx.</p>
 <p>Source: <a href="https://www.keengamer.com/articles/features/gta-6-trophy-guide-roadmap-all-55-trophies-and-how-to-unlock-them/" rel="noopener">GTA 6 Trophy Guide &amp; Roadmap: All 55 Trophies and How to Unlock Them</a> — KeenGamer.</p>
 <p>Source: <a href="https://nerdsnack.com/gta-6-trophies/" rel="noopener">GTA 6 Trophy List — All 55 Trophies</a> — NerdSnack.</p>
-<p>Trophy and challenge synthesis also cross-checked against GameMapa's trophy guide coverage. Checked ${TODAY}.</p>`;
+<p>Trophy and challenge synthesis also cross-checked against GameMapa's trophy guide coverage. Checked ${TODAY}.</p>
+<p class="meta">Source-check, 2026-11-28: four figures on this page were re-verified against PowerPyx and at least one independent guide each — A Long Road (100% completion, not the story), WAiNK (100 locations, separate from vehicle scans), stunts (397 total, of which 130 are stunt jumps) and vehicles (200 discovered by scanning, not owned). Full verdicts: research/trophy-source-check-2026-11-28.md in the project repo.</p>`;
   const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: 'GTA 6 Trophy Guide & Roadmap', author: { '@type': 'Person', name: 'Baxter McDonnell' }, publisher: { '@type': 'Organization', name: 'NextEleven' }, datePublished: TODAY, dateModified: TODAY, mainEntityOfPage: `${SITE}/guides/trophy-roadmap.html` };
   await out('guides/trophy-roadmap.html', page({
     title: 'GTA 6 Trophy Guide & Roadmap — 55 Trophies, 4/10, ~200 Hours | Leonida Fieldnotes',
@@ -216,7 +217,7 @@ await mkdir(new URL('dist/updates', root), { recursive: true });
 <h2>Version table</h2>
 <table>
 <tr><th>Version</th><th>Date</th><th>Official notes?</th><th>What we know</th></tr>
-<tr><td><strong>01.002.002</strong></td><td>23 Nov 2026</td><td>Yes — Rockstar Support</td><td>7 fixes, listed below. Download size is <em>reported</em>, not published: ~604 MB on PS5, ~1.2–1.6 GB on Xbox (outlet-reported).</td></tr>
+<tr><td><strong>01.002.002</strong></td><td>23 Nov 2026</td><td>Yes — Rockstar Support</td><td>7 fixes, listed below. On Xbox the same update shows as version <strong>1.0.2.2</strong> (reported by multiple patch trackers). Download size is <em>reported</em>, not published: ~604 MB on PS5, ~1.2–1.6 GB on Xbox (outlet-reported).</td></tr>
 <tr><td><strong>01.002.001</strong></td><td>16 Nov 2026</td><td>No</td><td>The day-one update. No official notes were ever published; any content claim about it is unverified.</td></tr>
 <tr><td><strong>01.002.000</strong></td><td>13 Nov 2026</td><td>No</td><td>The pre-launch preload build.</td></tr>
 </table>
@@ -225,13 +226,14 @@ await mkdir(new URL('dist/updates', root), { recursive: true });
 <ul>${fixes.map(f => `<li>${esc(f)} <span class="badge">Official</span></li>`).join('')}</ul>
 <h2>What the patches did NOT fix</h2>
 <ul>
-<li><strong>The launch money glitch still worked after 01.002.002</strong> — reported by the glitch-tracking coverage; single-source chain, so treat it as <em>reported</em>, not confirmed, and expect it to close without warning.</li>
-<li><strong>No performance mode or graphics change</strong> has been reported by any source we track, in any update so far.</li>
+<li><strong>The Apollo Aggregates Red Barn money glitch still worked after 01.002.002</strong> <span class="badge">Reported</span> — the loot-respawn loop at the Apollo Aggregates warehouse (the red barn east/north-east of Hamlet, South Vice-Dale County): loot the cocaine bundles and cash bag, load them into your car's trunk, manual-save and reload, and the barn's loot respawns while the trunk stays full. Multiple outlets (Vice, Insider Gaming, Notebookcheck, ComicBook, GTA BOOM among them) report player tests on the patched game on both consoles — that upgrades this from the single-source chain we first carried, but Rockstar has never commented, so it stays <em>reported</em>, and it can close without warning.</li>
+<li><strong>The Chapter 3 Missing Persons softlock is still broken</strong> <span class="badge">Reported</span> — finishing the Kelly County Missing Persons case early in Chapter 3 can force a switch to Lucia with Jason permanently greyed out on the switch wheel and no story mission available. Polygon, Game Rant, GAMINGbible and the GTA6Bugs tracker all report it surviving 01.002.002 (the patch fixed story phone calls, not this). Player-reported workaround: load a manual save from before the final Missing Persons warehouse meeting in Port Gellhorn, play Dealer's Choice as Jason first, and finish Missing Persons only once you can switch freely. Avoid it the same way: don't finish Missing Persons until free switching unlocks.</li>
+<li><strong>The game remains locked at 30 FPS</strong> — no performance mode or graphics change has been reported by any source we track, in any update so far; patch trackers state the 30 FPS lock explicitly for PS5, PS5 Pro and Xbox Series X|S.</li>
 <li><strong>The two note-less updates remain unexplained</strong> — whatever 01.002.001 changed on day one is still officially undocumented.</li>
 </ul>
 <h2>Still unknown</h2>
 <ul>
-<li>When the next update lands, and whether Rockstar keeps publishing notes now that it has started.</li>
+<li>When the next update lands, and whether Rockstar keeps publishing notes now that it has started. As of this page's last check (28 Nov 2026), Rockstar had published <strong>no follow-up patch and no acknowledgment of one</strong>: its Launch Updates page still listed only the 23 Nov update, and a widely shared claim of a 25 Nov performance patch was checked against the official record and found to be fake. A single-source report (an X post by Nima, relayed by one outlet) says another update with several fixes is in the works — <em>reported, single-source</em>, no date.</li>
 <li>Whether any fix touched robbery payouts, spawn rates or the Heat system — no source reports one, and absence of a report is not proof of absence.</li>
 </ul>
 <h2>Check your own version</h2>
@@ -239,7 +241,10 @@ await mkdir(new URL('dist/updates', root), { recursive: true });
 <h2>Sources</h2>
 <p>Source: <a href="https://guidedistrict.com/gta-6/updates" rel="noopener">GTA 6 Updates &amp; Patch Notes</a> — GuideDistrict.</p>
 <p>Source: <a href="https://rockstarspy.com/news/gta-6-patch-notes-every-update-explained/" rel="noopener">GTA 6 Patch Notes: Every Update Explained</a> — RockstarSpy.</p>
-<p>Official notes: Rockstar Support, “Grand Theft Auto VI Launch Updates” article; announcements via the Rockstar Newswire. Size figures and the unpatched-glitch status are outlet-reported (Hudwire, GameMapa and the patch trackers above) and labelled as such where used.</p>`;
+<p>Official notes: Rockstar Support, “Grand Theft Auto VI Launch Updates” article; announcements via the Rockstar Newswire. Size figures and the unpatched-glitch status are outlet-reported (Hudwire, GameMapa and the patch trackers above) and labelled as such where used.</p>
+<p>Source: <a href="https://www.gtasixclub.com/wiki/87-does-the-gta-6-money-glitch-still-work-after-update-1-002-002" rel="noopener">Does the GTA 6 Money Glitch Still Work After Update 1.002.002?</a> — GTASixClub (Apollo Aggregates Red Barn, Xbox 1.0.2.2).</p>
+<p>Source: <a href="https://hudwire.com/gta-6-missing-persons-softlock/" rel="noopener">GTA 6 Missing Persons Softlock: Jason Greyed Out Fix</a> — Hudwire (Chapter 3 softlock status, checked 26 Nov 2026).</p>
+<p>Source: <a href="https://leonidawaypoint.com/news/gta-6-fake-november-25-patch" rel="noopener">The November 25 Performance Patch Was Fake</a> — Leonida Waypoint (no follow-up patch on the official record).</p>`;
   const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: 'GTA 6 Patch Tracker — Every Update Since Launch', author: { '@type': 'Person', name: 'Baxter McDonnell' }, publisher: { '@type': 'Organization', name: 'NextEleven' }, datePublished: TODAY, dateModified: TODAY, mainEntityOfPage: `${SITE}/updates/` };
   await out('updates/index.html', page({
     title: 'GTA 6 Patch Tracker — 01.002.002 Notes, What Was Fixed & What Wasn\u2019t | Leonida Fieldnotes',
@@ -253,6 +258,14 @@ await mkdir(new URL('dist/updates', root), { recursive: true });
 await mkdir(new URL('dist/changelog', root), { recursive: true });
 {
   const body = `<p>What changed on this site, what was verified, and when — maintained by <strong>Baxter McDonnell · NextEleven</strong>. Feature changes are recorded here; the underlying community place data also refreshes daily from GTADB, so pin counts move between the entries below (the map always shows the live number). Every guide page carries its own last-checked date from its data file — there is no single blanket “checked” stamp.</p>
+<h2>28 November 2026 — Desk pass: codes, cheats, trophy fixes, patch tracker</h2>
+<ul>
+<li><strong>Codes rebuilt:</strong> the safe &amp; door code list grew from 7 entries to 49 tiered entries (34 confirmed across two or more guides, 12 reported single-source, 3 disputed with both numbers shown), now behind click-to-reveal, and all <strong>61 milestone-gated cheat codes</strong> were added with unlock requirements — 21 inputs at the confirmed tier, 40 at reported.</li>
+<li><strong>Trophy roadmap corrected</strong> after a source-check against PowerPyx and independent guides: A Long Road is the 100% completion trophy (not the story), WAiNK's 100 is locations (separate from the 200 vehicle scans), the 397 stunts are only 130 stunt jumps, and the 200 vehicles are discovered by scanning, not owned.</li>
+<li><strong>Patch tracker:</strong> Xbox build label 1.0.2.2 added; the unpatched exploit is now named (Apollo Aggregates Red Barn) with its multi-outlet status; the Chapter 3 Missing Persons softlock and the 30 FPS lock are recorded; and the page states plainly that no follow-up patch had been announced as of 28 Nov.</li>
+<li><strong>Missables:</strong> the autosave warning now reflects 01.002.002's official autosave fix; the permanent Irredeemable Criminal Profile and Jason-only Pilot Pete chain were added.</li>
+<li><strong>Mission pages:</strong> a raw "true" in the point-of-no-return fact row was replaced with plain language on the two affected pages.</li>
+</ul>
 <h2>28 November 2026 — Phase 3</h2>
 <ul>
 <li><strong>Category rail in the app:</strong> grouped categories with found/total counts inside the rail, “Only” isolate per group, Hide found, a 100%-only filter, Next unticked, and search that jumps straight to a place.</li>
