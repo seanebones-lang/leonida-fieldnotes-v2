@@ -116,3 +116,37 @@
 .maplibregl-popup.fn-tip .maplibregl-popup-tip{display:none}
 .maplibregl-canvas{outline:none}
 [data-category=easter] .result-symbol{background:#4a1440;color:#ff7ad9}[data-category=hidden] .result-symbol{background:#472a12;color:#ffb25e}[data-category=personal] .result-symbol{background:#0f3a33;color:#5eead4}[data-category=vehicle] .result-symbol{background:#3d2c07;color:#ffd75e}[data-category=garage] .result-symbol{background:#123a4a;color:#67e8f9}[data-category=money] .result-symbol{background:#14532d;color:#7bf1a8}[data-category=collectible] .result-symbol{background:#3b1470;color:#a78bfa}[data-category=service] .result-symbol{background:#0b3b39;color:#2dd4bf}[data-category=hotel] .result-symbol{background:#4a1030;color:#f9a8d4}[data-category=residential] .result-symbol{background:#451118;color:#fda4af}[data-category=retail] .result-symbol{background:#3a2a06;color:#fbbf24}[data-category=restaurant] .result-symbol{background:#451a10;color:#fb923c}[data-category=transportation] .result-symbol{background:#0c2d4d;color:#38bdf8}[data-category=industrial] .result-symbol{background:#292524;color:#d6d3d1}[data-category=government] .result-symbol{background:#172d4d;color:#93c5fd}[data-category=leisure] .result-symbol{background:#3d0f42;color:#e879f9}[data-category=natural] .result-symbol{background:#0e3a1e;color:#4ade80}[data-category=utilities] .result-symbol{background:#3a3207;color:#facc15}[data-category=office] .result-symbol{background:#1e2145;color:#818cf8}[data-category=public] .result-symbol{background:#421233;color:#f472b6}[data-category=landmark] .result-symbol{background:#2c1850;color:#e2e8f0}
+
+/* Story & crime layer (missions / missables / robbery / codes) */
+.story-dialog{max-width:760px}
+.story-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 20px}
+.story-tab{font-size:13px;border:1px solid #452a6e;background:#211136;color:#d3bfee;border-radius:7px;padding:8px 11px;min-height:38px}
+.story-tab.active{background:linear-gradient(120deg,#5b21b6,#9d2460);color:#ffe9f8;border-color:#c084fc}
+.story-section h3.story-h{font-size:19px;margin:26px 0 8px}
+.story-section h4{font-size:14px;margin:14px 0 4px;color:#ffe9f8}
+.story-note{font-size:13px;line-height:1.7;color:var(--muted)}
+.story-summary{font-size:13.5px;line-height:1.65;color:#dcc9f2;margin:4px 0 10px}
+.story-chapter{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;background:#1d0f31}
+.story-chapter summary{cursor:pointer;font-weight:650;font-size:14.5px;color:#ffe9f8;padding:4px 0}
+.story-row{display:flex;gap:11px;align-items:flex-start;padding:9px 2px;border-top:1px solid #2c1850}
+.story-row.is-done .story-row-name{color:var(--muted);text-decoration:line-through}
+.story-tick{margin-top:3px;flex-shrink:0}
+.story-row-body{min-width:0;flex:1}
+.story-row-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.story-row-name{font-size:14.5px;font-weight:600}
+.story-flag{font-size:11px;border:1px solid #ffb25e;color:#ffb25e;border-radius:999px;padding:1px 8px}
+.story-flag.flag-ponr{border-color:#fda4af;color:#fda4af}
+.story-flag.flag-deadline{border-color:#a78bfa;color:#c4b5fd}
+.tier-badge{font-size:10.5px}
+.tier-confirmed{background:#0f3a33;color:#99f6e4}
+.tier-reported{background:#33204f;color:#e3c8f5}
+.tier-single-source{background:#3a2208;color:#fed7aa}
+.tier-disputed{background:#4a1030;color:#fda4af}
+.story-meta{font-size:12.5px;color:var(--muted);line-height:1.6;margin:3px 0}
+.story-note-text{font-size:13.5px;line-height:1.7;color:#e6d5f5;margin:4px 0}
+.story-card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0;background:#1d0f31}
+.story-card-title{font-size:17px;margin:0}
+.story-detail{margin-top:8px}
+.story-detail summary{cursor:pointer;font-size:13px;color:var(--pink)}
+.story-list{margin:4px 0 8px;padding-left:20px;font-size:13.5px;line-height:1.7;color:#e6d5f5}
+.story-code{font-size:26px;font-weight:700;letter-spacing:.18em;color:#ffe9f8;margin:6px 0 2px}

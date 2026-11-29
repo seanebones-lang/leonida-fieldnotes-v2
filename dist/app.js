@@ -15,6 +15,7 @@
   const fresh = () => ({schemaVersion:1,uiVersion:2,found:[],favorites:[],notes:{},pins:[],plan:[],revealed:[],pinOff:[],settings:{hideFound:false,spoilers:true,includeUnknown:true,favoritesOnly:false,day:true,baseMap:'fieldnotes'}});
   let state = fresh(), readOnly = false, unreadable = '', catalog = [], byId = new Map(), selected = null;
   let view = 'explore', query = '', area = '', map, config, placing = false, pendingPosition;
+  let storyData = null;
   let toastTimer, ready = false, mapReady = false, base = 'fieldnotes', hoverPopup = null;
   const validId = s => typeof s === 'string' && /^[a-zA-Z0-9_-]{1,120}$/.test(s) && !['__proto__','constructor','prototype'].includes(s);
   const cleanString = (s, max=5000) => typeof s === 'string' && s.length <= max;
@@ -587,17 +588,179 @@
   window.addEventListener('hashchange',()=>{const id=new URLSearchParams(location.hash.slice(1)).get('place');if(id&&validId(id))selectPlace(id);});
   window.addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{state=validateBackup(JSON.parse(e.newValue));render();toast('Notebook updated from another tab.');}catch{toast('Another tab saved unreadable data. This view was kept.');}});
 
+  /* ---------- story & crime: missions, missables, robbery, codes ----------
+     Data lives in data/missions.json, data/missables.json, data/robbery.json, data/codes.json.
+     Completion ticks reuse the notebook's existing `found` list (mission/missable ids are plain
+     valid ids), so the notebook format, backup export/import and merge rules are untouched. */
+  const TIER_LABELS = {confirmed:'Confirmed by multiple guides', reported:'Reported', 'single-source':'Single source', disputed:'Disputed'};
+  function tierBadge(tier) { return make('span','status-badge tier-badge tier-'+tier, TIER_LABELS[tier] || tier); }
+  function tickRow(id) {
+    const box = make('input','story-tick'); box.type = 'checkbox'; box.checked = has('found', id);
+    box.setAttribute('aria-label','Mark as done');
+    box.addEventListener('change', () => { toggle('found', id); renderStory(); });
+    return box;
+  }
+  function renderStoryChapters() {
+    const box = $('#story-chapters'); if (!box || !storyData) return;
+    box.replaceChildren();
+    const d = storyData.missions;
+    const mandatory = d.missions.filter(m => m.kind === 'mandatory');
+    const done = mandatory.filter(m => has('found', m.id)).length;
+    box.append(make('p','story-note', 'Story progress · ' + done + '/' + mandatory.length + ' mandatory missions ticked. ' + d.countNote));
+    for (const ch of d.chapters) {
+      const list = d.missions.filter(m => m.chapter === ch.id);
+      if (!list.length) continue;
+      const det = make('details','story-chapter');
+      const man = list.filter(m => m.kind === 'mandatory');
+      const manDone = man.filter(m => has('found', m.id)).length;
+      const sum = make('summary','', (ch.order === 0 ? ch.name : ch.name + ': ' + ch.title) + ' · ' + manDone + '/' + man.length + ' mandatory');
+      det.append(sum);
+      det.append(make('p','story-summary', ch.summary));
+      for (const m of list) {
+        const row = make('div','story-row' + (has('found', m.id) ? ' is-done' : ''));
+        row.append(tickRow(m.id));
+        const body = make('div','story-row-body');
+        const head = make('div','story-row-head');
+        head.append(make('span','story-row-name', m.name));
+        if (m.kind === 'optional') head.append(make('span','story-flag','Optional'));
+        if (m.ponr) head.append(make('span','story-flag flag-ponr','Point of no return'));
+        if (m.character) head.append(make('span','story-flag','Play as ' + m.character));
+        head.append(tierBadge(m.tier));
+        body.append(head);
+        if (m.reward) body.append(make('p','story-meta','Reward: ' + m.reward));
+        if (m.unlocks) for (const u of m.unlocks) body.append(make('p','story-meta','Unlocks: ' + u));
+        if (m.note) body.append(make('p','story-note-text', m.note));
+        row.append(body);
+        det.append(row);
+      }
+      box.append(det);
+    }
+    const src = make('details','source-section'); src.append(make('summary','','Sources'));
+    for (const s of d.sources) src.append(sourceLink(s.url, s.title + ' — ' + s.author));
+    box.append(src);
+  }
+  function renderStoryMissables() {
+    const box = $('#story-missables'); if (!box || !storyData) return;
+    box.replaceChildren();
+    const d = storyData.missables;
+    const done = d.items.filter(i => has('found', i.id)).length;
+    box.append(make('p','story-note', d.intro));
+    box.append(make('p','story-note','Secured ' + done + ' of ' + d.items.length + '.'));
+    for (const item of d.items) {
+      const row = make('div','story-row' + (has('found', item.id) ? ' is-done' : ''));
+      row.append(tickRow(item.id));
+      const body = make('div','story-row-body');
+      const head = make('div','story-row-head');
+      head.append(make('span','story-row-name', item.title));
+      head.append(make('span','story-flag flag-deadline', item.deadline));
+      head.append(tierBadge(item.tier));
+      body.append(head);
+      body.append(make('p','story-meta', item.chapter));
+      body.append(make('p','story-note-text', item.detail));
+      if (item.source) { const s = make('p','story-meta'); s.append(sourceLink(item.source.url, 'Source: ' + item.source.title + ' — ' + item.source.author)); body.append(s); }
+      row.append(body);
+      box.append(row);
+    }
+  }
+  function showMatchesOnMap(term, label) {
+    const dlg = $('#story-dialog'); if (dlg.open) dlg.close();
+    query = term; $('#search').value = term; area = ''; $('#area-select').value = '';
+    clearScope(); closeDetails(); $('.workspace').classList.add('browse-open'); render();
+    toast(label);
+  }
+  function renderStoryRobbery() {
+    const box = $('#story-robbery'); if (!box || !storyData) return;
+    box.replaceChildren();
+    const d = storyData.robbery;
+    box.append(make('p','story-note', d.intro));
+    box.append(make('h3','story-h','Money by chapter'));
+    const byCh = make('ul','story-list');
+    for (const row of d.moneyByChapter) { const li = make('li'); li.append(make('strong','', row.chapter + ' — '), document.createTextNode(row.line)); byCh.append(li); }
+    box.append(byCh);
+    for (const t of d.types) {
+      const card = make('div','story-card');
+      const head = make('div','story-row-head');
+      head.append(make('h3','story-card-title', t.name)); head.append(tierBadge(t.tier));
+      card.append(head);
+      const meta = [['Targets', t.count], ['Unlocks', t.unlock], ['Reported pay', t.payout], ['Counts when', t.completion], ['Cooldown', t.cooldown], ['Risk', t.risk], ['Fence / sale', t.fence]];
+      for (const [k, v] of meta) { const p = make('p','story-meta'); p.append(make('strong','', k + ': '), document.createTextNode(v)); card.append(p); }
+      card.append(make('p','story-note-text', t.strategy));
+      const det = make('details','story-detail'); det.append(make('summary','','Prep, steps and escape'));
+      det.append(make('h4','','Prep checklist')); const prep = make('ul','story-list'); for (const x of t.prep) prep.append(make('li','', x)); det.append(prep);
+      det.append(make('h4','','Steps')); const steps = make('ol','story-list'); for (const x of t.steps) steps.append(make('li','', x)); det.append(steps);
+      det.append(make('h4','','Escape')); det.append(make('p','story-note-text', t.escape));
+      card.append(det);
+      const tools = make('div','detail-tools');
+      if (t.guideId) { const b = make('button','secondary-button','Open the Fieldnotes guide'); b.onclick = () => { const dlg = $('#story-dialog'); if (dlg.open) dlg.close(); selectPlace(t.guideId); }; tools.append(b); }
+      if (t.pinMatch) { const b = make('button','secondary-button','Places on the map'); b.onclick = () => showMatchesOnMap(t.pinMatch.pattern, t.pinMatch.label + ' — names from the community dataset; not a verified target list.'); tools.append(b); }
+      if (tools.childNodes.length) card.append(tools);
+      const srcs = make('p','story-meta'); srcs.append(document.createTextNode('Sources: '));
+      t.sources.forEach((s, i) => { if (i) srcs.append(document.createTextNode(' · ')); srcs.append(sourceLink(s.url, s.author)); });
+      card.append(srcs);
+      box.append(card);
+    }
+    box.append(make('h3','story-h','Selling stolen cars'));
+    box.append(make('p','story-note-text', d.carResale.intro));
+    for (const b of d.carResale.buyers) {
+      const p = make('p','story-meta');
+      p.append(make('strong','', b.tier + ' → ' + b.buyer + '. '), document.createTextNode('Pay: ' + b.pay + '. Unlock: ' + b.unlock + '. ' + b.cap));
+      box.append(p);
+    }
+    const carSteps = make('ol','story-list'); for (const x of d.carResale.steps) carSteps.append(make('li','', x)); box.append(carSteps);
+    box.append(make('h3','story-h','Wanted / Heat — how escapes work'));
+    box.append(make('p','story-note-text', d.heat.intro));
+    for (const s of d.heat.steps) { const p = make('p','story-note-text'); p.append(make('strong','', s.title + '. '), document.createTextNode(s.detail)); box.append(p); }
+  }
+  function renderStoryCodes() {
+    const box = $('#story-codes'); if (!box || !storyData) return;
+    box.replaceChildren();
+    const d = storyData.codes;
+    box.append(make('p','story-note', d.intro));
+    box.append(make('h3','story-h','Codes'));
+    for (const c of d.codes) {
+      const row = make('div','story-card');
+      const head = make('div','story-row-head');
+      head.append(make('span','story-row-name', c.name));
+      head.append(make('span','story-flag', c.kind === 'fixed' ? 'Fixed code' : c.kind === 'disputed' ? 'Disputed' : 'Randomised per visit'));
+      head.append(tierBadge(c.tier));
+      row.append(head);
+      if (c.code) row.append(make('p','story-code', c.code));
+      row.append(make('p','story-note-text', c.context));
+      const s = make('p','story-meta'); s.append(sourceLink(c.source.url, 'Source: ' + c.source.title + ' — ' + c.source.author)); row.append(s);
+      box.append(row);
+    }
+    box.append(make('h3','story-h','Key items'));
+    for (const item of d.keyItems) {
+      const row = make('div','story-card');
+      const head = make('div','story-row-head');
+      head.append(make('span','story-row-name', item.name)); head.append(tierBadge(item.tier));
+      row.append(head);
+      row.append(make('p','story-meta','Unlocks: ' + item.unlock));
+      row.append(make('p','story-note-text', item.effect));
+      const s = make('p','story-meta'); s.append(sourceLink(item.source.url, 'Source: ' + item.source.title + ' — ' + item.source.author)); row.append(s);
+      box.append(row);
+    }
+  }
+  function renderStory() { renderStoryChapters(); renderStoryMissables(); renderStoryRobbery(); renderStoryCodes(); }
+  document.querySelectorAll('[data-story-tab]').forEach(b => b.onclick = () => {
+    document.querySelectorAll('[data-story-tab]').forEach(x => { const on = x === b; x.classList.toggle('active', on); x.setAttribute('aria-selected', String(on)); });
+    for (const name of ['chapters','missables','robbery','codes']) $('#story-' + name).hidden = name !== b.dataset.storyTab;
+  });
+  document.querySelectorAll('.story-open').forEach(b => b.onclick = () => { renderStory(); $('#story-dialog').showModal(); });
+
   async function load() {
     try {
       if(!window.maplibregl)throw new Error('Map library unavailable');
       const read=async url=>{const r=await fetch(url);if(!r.ok)throw new Error('Could not load '+url);return r.json();};
-      const [community,guides,cfg]=await Promise.all([read('data/community.json'),read('data/guides.json'),read('data/map-config.json')]);config=cfg;
+      const [community,guides,cfg,missions,missables,robbery,codes]=await Promise.all([read('data/community.json'),read('data/guides.json'),read('data/map-config.json'),read('data/missions.json'),read('data/missables.json'),read('data/robbery.json'),read('data/codes.json')]);config=cfg;
+      storyData={missions,missables,robbery,codes};
       if(!BASES.includes(base)) base='fieldnotes';
       catalog=community.locations.map(p=>{const gtadb=p.origin==='gtadb-2026';return {...p,community:true,sourceLabel:p.sourceName,sourceCategory:p.category,areaKey:areaKey(p.region),category:p.category||'landmark',position:[p.worldY,p.worldX],hint:gtadb?'A point from the current GTADB community landmarks dataset.':'A named point from the pre-release community reconstruction.',description:gtadb?'Community source label: '+p.sourceName+'. Position converted from GTADB in-game coordinates onto this basemap; placements are approximate.'+(p.nameKind==='counterpart'?' The name shown for this pin is the real-world counterpart GTADB records for this spot; its in-game name is not yet recorded.':''):'Community source label: '+p.sourceName+'. This label and placement have not been checked against the released game.',sourceName:gtadb?'GTADB.ORG — GTA VI Landmarks Data (CC BY 4.0)':'YANIS / gta6map community · July 2025',sourceUrl:gtadb?'https://map.gtadb.org':cfg.source.repository+'/blob/'+cfg.source.pin+'/readme.md',spoiler:false,evidence:gtadb?'GTADB.ORG community dataset (CC BY 4.0), snapshot 26 November 2026. In-game coordinates converted onto the Fieldnotes basemap with an empirically validated transform (leave-one-out median error about 30 map units across 431 control landmarks). Not personally verified in-game.':'Publisher-declared public-domain community data. Real-world counterpart labels do not establish in-game confirmation.'};});
       catalog.push(...guides.entries.map(p=>{const located=!!(p.coordinates&&p.map_status&&p.map_status!=='unlocated');return {id:p.id,name:p.name,areaKey:p.region||areaKey(p.area?.split(';')[0]),category:p.category==='easter-egg'?'easter':p.category==='hidden-location'?'hidden':p.category,region:p.area||p.region||'',hint:p.hint,description:p.spoiler_details,spoiler:p.spoiler_level!=='none',position:located?[p.coordinates.worldY,p.coordinates.worldX]:null,positionNote:located?'Position matched to a GTADB community dataset record — see Source & accuracy. Not personally verified.':null,confidence:p.confidence,sourceName:p.source.title,sourceUrl:p.source.url,evidence:p.source.evidence_level+'. '+p.evidence_note+(p.coordinate_evidence?' Position: '+p.coordinate_evidence:''),hiddenByDefault:false};}));
       const areas=new Map();for(const p of catalog)if(p.position||p.category==='region')areas.set(p.areaKey,p.position?p.region:p.name);
       for(const [value,label] of [...areas].sort((a,b)=>a[1].localeCompare(b[1]))) {const option=make('option','',label);option.value=value;$('#area-select').append(option);}
       refreshIndex();
+      renderStory();
       createMap();
       ready=true;
       const credits=$('#credits');

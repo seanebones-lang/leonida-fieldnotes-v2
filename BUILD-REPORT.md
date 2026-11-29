@@ -139,3 +139,25 @@ creation) is replaced by this project's README.md.
 
 - dist/data/community.json replaced with v1's photo-patched dataset (sha256 da15599cb28ae16e…): 2,106 pins with in-game photos, 1,346 with real-life photos, 1,211 with both. The side-by-side photo rendering described above now has full data behind it — no code change was needed.
 - Service worker restamped: cache leonida-fieldnotes-b546fa6f53066099.
+
+## Post-build QA — real-browser WebGL test (2026-11-26, Baxter)
+
+Ran the owed real-browser test locally (headless Chromium, SwiftShader WebGL2) against a local server:
+- MapLibre canvas renders; WebGL2 active; custom Fieldnotes basemap draws correctly.
+- Pins render with category colours when zoomed; wheel zoom works; GPU layers live.
+- Deep link #place=community-b2 opens the correct details panel (Akoya Condominium) with counterpart honesty label and GTADB photo credits.
+- Zero console/page errors across load and interaction.
+- Caveats from static captures: at fit/world zoom, cluster bubbles were not visible in the first screenshot (pins confirmed on zoom-in; possibly capture timing), and the deep-link camera flight was not confirmed in headless capture (panel verified). Worth one human eyeball on the live-style build before cutover, but no blocker found.
+- Data synced 2026-11-26 to the refreshed dataset (4,716 locations, ig 2,117 / rl 1,347); service worker restamped to cache leonida-fieldnotes-18dfb8def2dbd532. Notebook storage key preserved.
+- QA artifacts: qa-shot-initial.png, qa-shot-akoya.png, qa-shot-zoomed.png, qa-shot-synced.png, qa-cdp.mjs in this folder.
+
+## Phase 1 — mission / missables / robbery / codes layer (2026-11-28, Baxter)
+
+Built from the best-guide-site research roadmap (items A1, A3, B1+B2, C4) and the tiered confirmed-facts report. All prose is original writing compiled from cited facts; confidence tiers are preserved per record and never upgraded.
+
+- **Data** (new, in `dist/data/`): `missions.json` — Prologue + 5 chapters, 90 named mandatory mission records + 6 optional, with the 91 total and the 93 Story Recap reconciliation (two optional Billy missions; one Chapter 3 name not consistently published, recorded as a count note rather than invented; two finale names withheld by sources, listed as such). Unlocks on 14 records, rewards on 7, PONR flags on Tourist Trap and Checking Out. `missables.json` — 11 items with deadlines. `robbery.json` — 9 target types (counts, unlocks, reported payout ranges, completion conditions, cooldowns — unpublished timers recorded as unknown, never invented), car-resale routing by tracker tier, the 4-step Heat escape sequence, money-by-chapter. `codes.json` — 7 code entries (fixed / disputed / randomised kept separate; the alien-lab code is presented as disputed variants, never one definitive number) + 4 key items with unlock missions.
+- **In-app**: a "Story & crime" dialog (Chapters / Before you move on / Robbery / Keys & codes tabs) fed by those files. Mission and missable ticks reuse the notebook's existing `found` list — the storage key, state shape, `validateBackup` and backup format are byte-for-byte untouched, so ticks persist, export, import and merge like any discovery. Robbery cards link to the existing money guide entries and, where names support it, to name-matched community pins, labelled as name matches, not verified targets. No coordinates were invented; nothing new is pinned.
+- **Static pages**: `scripts/build-phase1.mjs` generates 19 pages in the existing acts/tips template — `missions/` (hub + 6 chapter pages), `missables/`, `robbery/` (hub + 9 strategy pages), `codes/` — and the sitemap gained all 19 URLs (235 total).
+- **Offline**: the four new data files joined the `prepare-offline.mjs` hash inputs and the service-worker CORE list. Cache restamped to `leonida-fieldnotes-961947fa87cae408`. `premium.js` untouched (sha256 b2a37edcea80a792…); `community.json` untouched (a6ddcb11bffae1e4…).
+- **QA** (`qa-phase1.mjs`, headless Chromium/WebGL2, local server): map renders, 4,883 places, zero storage warnings; dialog opens with 6 chapter sections / 96 mission rows; a mission tick and a missable tick wrote into `leonida-fieldnotes:v1`'s `found` list with the state shape unchanged (same 10 keys) and survived a reload (progress 0/90 → 1/90); robbery tab renders 9 cards incl. Heat and Randy figures; codes tab shows 092319, the randomised-safes entry and the Key Cloner; "Places on the map" closes the dialog and filters to the 9 name-matched pawn places; deep link `#place=community-b2` still opens Akoya Condominium. Two resource errors in the headless run were `ERR_TUNNEL_CONNECTION_FAILED` on remote GTADB photo URLs (the sandbox browser proxy path; the same URLs return 200 via curl, and the app removes failed photo figures by design) — no app-code errors.
+- **Not yet published**: the publish step is the standing Mac → ChatGPT "Publish site update" route, which needs a Mac-driving agent; the verified package is `~/workspace/leonida-fieldnotes-v2-phase1.zip`. Live still serves cache `leonida-fieldnotes-18dfb8def2dbd532` until that publish lands and is verified from the VM.
