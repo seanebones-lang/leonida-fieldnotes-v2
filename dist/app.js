@@ -6,7 +6,7 @@
   const $ = s => document.querySelector(s);
   const make = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
   const symbols = {landmark:'◇',easter:'✦',hidden:'◈',region:'◎',personal:'＋',vehicle:'▣',garage:'⌂',money:'＄',collectible:'❖',service:'⚙',hotel:'▤',residential:'▥',retail:'▦',restaurant:'▧',transportation:'➤',industrial:'⚒',government:'⚖',leisure:'♞',natural:'♣',utilities:'⚡',office:'◫',public:'⚑',agriculture:'♧'};
-  const BASES = ['fieldnotes','official','community'];
+  const BASES = ['fieldnotes','community'];
   const CATS = ['easter','hidden','vehicle','garage','money','collectible','service','hotel','residential','retail','restaurant','transportation','industrial','government','leisure','natural','utilities','office','public','landmark','personal'];
   const CAT_LABELS = {easter:'Easter eggs',hidden:'Hidden places',vehicle:'Free vehicles',garage:'Garages',money:'Money',collectible:'Collectibles',service:'Services',hotel:'Hotels',residential:'Homes',retail:'Retail',restaurant:'Food & drink',transportation:'Transport',industrial:'Industrial',government:'Government',leisure:'Leisure',natural:'Nature',utilities:'Utilities',office:'Offices',public:'Public',landmark:'Landmarks',personal:'My pins'};
   /* Sunset-spectrum category colours, shared by the GPU pin layers. */
@@ -101,44 +101,24 @@
   function lngLatToWorld(lngLat) { // -> [worldY, worldX]
     return [16384 - mercY01(lngLat.lat) * WORLD, (lngLat.lng + 180) * WORLD / 360 - 16384];
   }
-  /* Official poster space: poster pixels (5395 x 7521) mapped onto the same bridge at 1/8192 of the
-     MapLibre world, so poster tile zooms -2/-1/0 become MapLibre tile zooms 1/2/3 (folders renamed). */
-  const POSTER_SCALE = 8192;
-  function posterToLngLat(px, py) { return [px * 360 / POSTER_SCALE - 180, mercLat(py / POSTER_SCALE)]; }
-  function lngLatToPoster(lngLat) { return [(lngLat.lng + 180) * POSTER_SCALE / 360, mercY01(lngLat.lat) * POSTER_SCALE]; }
-
-  /* ---------- basemaps & the official-map warp ---------- */
-  function gridAt(grid, x, y) {
-    const gx=Math.min(Math.max((x-grid.minX)/grid.step,0),grid.nx-1.001);
-    const gy=Math.min(Math.max((y-grid.minY)/grid.step,0),grid.ny-1.001);
-    const ix=Math.floor(gx), iy=Math.floor(gy), fx=gx-ix, fy=gy-iy;
-    const at=(j,i)=>grid.values[j*grid.nx+i];
-    const a=at(iy,ix), b=at(iy,ix+1), c=at(iy+1,ix), d=at(iy+1,ix+1);
-    return [(a[0]*(1-fx)+b[0]*fx)*(1-fy)+(c[0]*(1-fx)+d[0]*fx)*fy,
-            (a[1]*(1-fx)+b[1]*fx)*(1-fy)+(c[1]*(1-fx)+d[1]*fx)*fy];
-  }
+  /* ---------- basemaps ----------
+     Two bases remain, both in canonical space: the Fieldnotes custom map and the
+     community reconstruction. Rockstar's official poster base was removed
+     2026-11-28 (see changelog): this site carries a paid tier, so Rockstar's
+     copyrighted artwork no longer ships with it. A stored 'official' preference
+     fails the BASES check in validateBackup/load and falls back to 'fieldnotes'. */
   // p.position is canonical [worldY, worldX]; returns [lng, lat] for the active base.
   function toDisplay(p) {
     if (!p || !p.position) return null;
-    if (base !== 'official') return worldToLngLat(p.position);
-    const w = gridAt(config.bases.official.warp.forward, p.position[1], p.position[0]);
-    return posterToLngLat(w[0], w[1]);
+    return worldToLngLat(p.position);
   }
   function fromDisplay(lngLat) {
-    if (base !== 'official') { const w = lngLatToWorld(lngLat); return [Math.round(w[0]), Math.round(w[1])]; }
-    const poster = lngLatToPoster(lngLat);
-    const w = gridAt(config.bases.official.warp.inverse, poster[0], poster[1]);
-    return [Math.round(w[1]), Math.round(w[0])];
+    const w = lngLatToWorld(lngLat); return [Math.round(w[0]), Math.round(w[1])];
   }
   function baseDef() {
-    if (base === 'official') return {kind:'official', minZoom:0, maxZoom:6};
     return {kind:'canonical', minZoom:-.75, maxZoom:6};
   }
   function baseBounds() {
-    if (base === 'official') {
-      const b = new maplibregl.LngLatBounds(posterToLngLat(0, config.bases.official.poster.height), posterToLngLat(config.bases.official.poster.width, 0));
-      return b;
-    }
     const vb = config.viewBounds;
     return new maplibregl.LngLatBounds(worldToLngLat([vb.minY, vb.minX]), worldToLngLat([vb.maxY, vb.maxX]));
   }
@@ -150,7 +130,6 @@
       glyphs: 'vendor/glyphs/{fontstack}/{range}.pbf',
       sources: {
         'base-fieldnotes': {type:'raster', tiles:[fn.tileUrl], tileSize:1024, minzoom:0, maxzoom:fn.maxNativeZoom, attribution:config.bases.fieldnotes.attribution || ''},
-        'base-official': {type:'raster', tiles:[config.bases.official.tileUrl], tileSize:1024, minzoom:1, maxzoom:3, attribution:config.bases.official.attribution + ' · Pins shown via transform — approximate'},
         'base-community': {type:'raster', tiles:[config.tileUrl], tileSize:1024, minzoom:0, maxzoom:config.maxNativeZoom, attribution:config.bases.community.attribution || ''},
         'places': {type:'geojson', data:{type:'FeatureCollection', features:[]}, cluster:true, clusterRadius:46, clusterMaxZoom:4},
         'plan': {type:'geojson', data:{type:'FeatureCollection', features:[]}},
@@ -158,7 +137,6 @@
       },
       layers: [
         {id:'base-fieldnotes', type:'raster', source:'base-fieldnotes', layout:{visibility: base==='fieldnotes' ? 'visible' : 'none'}, paint:{'raster-fade-duration':150}},
-        {id:'base-official', type:'raster', source:'base-official', layout:{visibility: base==='official' ? 'visible' : 'none'}, paint:{'raster-fade-duration':150}},
         {id:'base-community', type:'raster', source:'base-community', layout:{visibility: base==='community' ? 'visible' : 'none'}, paint:{'raster-fade-duration':150}},
         {id:'plan-glow', type:'line', source:'plan', paint:{'line-color':'#ff7ad9','line-width':9,'line-opacity':.22,'line-blur':4}},
         {id:'plan-line', type:'line', source:'plan', paint:{'line-color':'#ff7ad9','line-width':3,'line-opacity':.95,'line-dasharray':[1.6,1.6]}},
@@ -207,11 +185,9 @@
     document.querySelectorAll('[data-base]').forEach(b=>{const on=b.dataset.base===base;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});
     $('.map-shell').classList.toggle('night-dim', base!=='fieldnotes' && !state.settings.day);
     const creditLines = {fieldnotes:'Fieldnotes custom map · drawn by NextEleven · Landmark data © GTADB.ORG contributors, CC BY 4.0',
-                         official:'Official map © Rockstar Games · fan use, not affiliated · Pins transformed, approximate',
                          community:'Map data © GTADB.ORG contributors, CC BY 4.0 · Basemap: YANIS / gta6map'};
     $('.map-credit').textContent = creditLines[base];
     const labelLines = {fieldnotes:['LEONIDA, DRAWN BY FIELDNOTES','Our own custom basemap · pins sit exactly where the data puts them'],
-                        official:['ROCKSTAR’S OFFICIAL MAP','Pins shown via a measured transform · right neighbourhood, approximate'],
                         community:['COMMUNITY RECONSTRUCTION','Pre-release community map · approximate positions']};
     const ll = labelLines[base];
     $('.map-label').firstChild.textContent = ll[0];
@@ -273,17 +249,11 @@
   const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   function setBase(next) {
     if (!BASES.includes(next) || next === base) return;
-    const kindChanged = baseDef().kind !== (next === 'official' ? 'official' : 'canonical');
     base = next; state.settings.baseMap = next; persist();
     for (const b of BASES) map.setLayoutProperty('base-'+b, 'visibility', b === base ? 'visible' : 'none');
     const def = baseDef();
     map.setMinZoom(def.minZoom); map.setMaxZoom(def.maxZoom); map.setMaxBounds(baseBounds());
     syncBaseChrome();
-    if (kindChanged) {
-      refreshMapData();
-      if (selected && byId.has(selected)) { const p = byId.get(selected); const dp = toDisplay(p); if (dp) map.easeTo({center:dp, zoom:Math.max(map.getZoom(), 2), duration: reducedMotion() ? 0 : 500}); }
-      else fitPlaces(catalog.filter(p=>p.position));
-    }
     render();
   }
 
@@ -312,16 +282,14 @@
     const isConfirmed=p.confidence==='confirmed'&&!p.community&&p.category!=='personal';
     const label=p.category==='personal'?'Your own placement':p.confidence==='official'?'Official name · no mapped position':p.community&&p.nameKind==='counterpart'?'Real-world counterpart name · in-game name not yet recorded':p.community?'Community placement · approximate':isConfirmed?'Confirmed by multiple guides · not personally verified':'Reported discovery · not personally verified';
     box.append(make('span','status-badge'+(isConfirmed?' is-confirmed':''),label));
-    if(p.community&&p.position&&base!=='official') box.append(make('p','position-confidence','Position: '+(p.coordinateConfidence||'approximate')+' — community dataset'));
+    if(p.community&&p.position) box.append(make('p','position-confidence','Position: '+(p.coordinateConfidence||'approximate')+' — community dataset'));
     const description=revealed(p) ? (p.description || p.hint) : p.hint;
     if(description) box.append(make('p','',description));
     const photoFig=(url,cap)=>{ let u=null; try { u=new URL(url); } catch {} if(!u||u.protocol!=='https:') return; const fig=make('figure','place-photo');const img=make('img');img.loading='lazy';img.alt='';img.src=u.href;img.addEventListener('error',()=>fig.remove());fig.append(img,make('figcaption','photo-credit',cap));box.append(fig); };
     if(p.photo) photoFig(p.photo, p.photoRl?'In-game · Photo: GTADB.ORG contributors, CC BY 4.0':'Photo: GTADB.ORG contributors, CC BY 4.0');
     if(p.photoRl) photoFig(p.photoRl,'Real-life counterpart · Photo: GTADB.ORG contributors, CC BY 4.0');
     if(p.spoiler && !revealed(p)) { const reveal=make('button','secondary-button','Reveal this discovery');reveal.onclick=()=>{state.revealed.push(p.id);persist();render();};box.append(reveal); }
-    const officialNote = base==='official' && p.position && p.category!=='personal';
-    box.append(make('p','precision-note', officialNote ? 'Shown on the official map via transform — right neighbourhood, approximate.'
-      : p.positionNote || (p.position ? (p.category==='personal'?'A private point you placed. It is drawn on every basemap from the same saved position.':p.origin==='gtadb-2026'?'In-game coordinates from the GTADB community dataset, converted onto this basemap. Treat the exact spot as approximate.':'Pre-release community coordinates. The place name and position may differ in the released game.') : 'No reliable map coordinates yet. This guide is listed without a guessed pin. Read its source for location instructions.')));
+    box.append(make('p','precision-note', p.positionNote || (p.position ? (p.category==='personal'?'A private point you placed. It is drawn on every basemap from the same saved position.':p.origin==='gtadb-2026'?'In-game coordinates from the GTADB community dataset, converted onto this basemap. Treat the exact spot as approximate.':'Pre-release community coordinates. The place name and position may differ in the released game.') : 'No reliable map coordinates yet. This guide is listed without a guessed pin. Read its source for location instructions.')));
     const actions=make('div','details-actions');const found=make('button','primary-button',has('found',p.id)?'✓ Found · undo':'Mark as found');found.onclick=()=>toggle('found',p.id);const favorite=make('button','square-button'+(has('favorites',p.id)?' active':''),has('favorites',p.id)?'★':'☆');favorite.setAttribute('aria-label',has('favorites',p.id)?'Remove favorite':'Add favorite');favorite.setAttribute('aria-pressed',String(has('favorites',p.id)));favorite.onclick=()=>toggle('favorites',p.id);actions.append(found,favorite);box.append(actions);
     const tools=make('div','detail-tools');
     if(p.position) { const plan=make('button','secondary-button',has('plan',p.id)?'Remove from plan':'Add to my plan');plan.onclick=()=>{if(!has('plan',p.id)&&state.plan.length>=30) return toast('A planning list can contain up to 30 places.');toggle('plan',p.id);};tools.append(plan); }
@@ -974,7 +942,6 @@
         sourceLink(cfg.source.repository+'/blob/'+cfg.source.pin+'/readme.md','Fieldnotes custom basemap · drawn by NextEleven from the YANIS / gta6map reconstruction (public-domain declaration), checked against Rockstar’s official reference map'),
         sourceLink('https://map.gtadb.org','Landmark data · GTADB.ORG (CC BY 4.0)'),
         make('p','muted','Map data © GTADB.ORG contributors, CC BY 4.0 — GTA VI Landmarks Data (CC BY 4.0) — https://map.gtadb.org. Landmark snapshot: 26 November 2026; positions converted onto the basemap and approximate. Research guides: November 2026.'),
-        sourceLink(cfg.officialMapUrl,'Official map artwork · © Rockstar Games — shown under fan use; will remove on request'),
         make('p','muted','MapLibre GL JS 4.7, BSD-3-Clause. Fieldnotes interface by NextEleven; built with AI assistance.'));
       document.body.dataset.ready='true';
       if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});

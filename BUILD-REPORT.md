@@ -401,3 +401,83 @@ needs an external server on :8931 and its persisted .qa-profile makes
 repeat runs toggle ticks off — run it fresh). node --check passes on
 app.js and premium.js. NOT published, NOT pushed — awaiting main-agent
 verification and the standing publish route.
+
+## Removals + polish pass (built 2026-11-28, cache leonida-fieldnotes-0ed352c7006bace2)
+
+Baxter's calls, approved by Sean's "your call": the Rockstar poster base comes
+off, the Premium sales push goes dormant, plus the roadmap polish items.
+Built locally only — NOT published, NOT pushed, Mac untouched. Live still
+serves leonida-fieldnotes-fbd861974222c599 until the publish route runs.
+
+1. **Poster basemap removed entirely.** app.js: BASES is now
+   ['fieldnotes','community']; the poster bridge (POSTER_SCALE,
+   posterToLngLat/lngLatToPoster), the warp grid (gridAt) and every
+   base==='official' branch are gone — toDisplay/fromDisplay are the canonical
+   conversions only, baseDef/baseBounds are single-path, the base-official
+   source+layer are out of the style, and the About credits no longer link
+   Rockstar's artwork. index.html: the Official toggle button is gone, meta
+   descriptions and the About dialog now describe two basemaps (with one
+   honest paragraph recording the removal and why). map-config.json:
+   bases.official and officialMapUrl deleted, publicNotice updated.
+   dist/assets/map/official/ (64 tiles, 11 MB) deleted. The stale footer
+   basemap line was also stripped from all 215 v1-generated pages (new
+   reproducible footer pass in build-phase2.mjs, alongside the nav pass) and
+   from the shared template FOOTER. Fallback verified live in QA: a notebook
+   seeded with settings.baseMap='official' loads on the Fieldnotes base with
+   no storage warning, and the next persist rewrites the stored value to
+   'fieldnotes' (validateBackup's BASES gate — notebook key/shape untouched,
+   10 keys, schemaVersion 1).
+2. **Premium dormant.** The only UI entry point was the header
+   .premium-open button in index.html — removed. premium.js is byte-identical
+   (sha256 b2a37edcea80a792…), still loaded, and inert: it binds an empty
+   .premium-open NodeList and renders into the dialog, which stays in the DOM
+   with all six ids (premium-status/-buy/-form/-code/-result/-dashboard)
+   present. Grep: no HTML page references premium-open or links the dialog;
+   the only premium-dialog reference left is the dialog element itself.
+   Prose mentions that are game content (Sunrise Premium Autos, "premium
+   rates") and the privacy page's informational unlock-code section are not
+   entry points and stay. The Stripe link inside premium.js is untouched.
+3. **Secrets filters.** build-phase2.mjs secrets section now renders filter
+   buttons built only from fields the data carries: type (category — all 54
+   entries) and region (the app region key — 25 of 54 entries carry one; the
+   other 29 sit under an explicit "No region tag" bucket). The free-text
+   `area` is prose, so it is displayed on the card, never used as a filter
+   dimension; no chapter/reward filter was built (the dataset has neither
+   field). Client-side filtering with a live count and an empty-state line.
+   QA against data-derived expectations: type=Easter eggs → 29, +region=
+   Port Gellhorn → 3, No region tag → 29, reset → 54. All exact.
+4. **viewport-fit=cover + phone pass.** The shared template's viewport meta
+   gained viewport-fit=cover and all template pages were regenerated (the
+   app page already carried it). New qa-polish.mjs at 390×844: app, /codes/,
+   /secrets/ and a mission page all report scrollWidth == innerWidth (no
+   horizontal scroll), the 9-item menu is visible and inside the viewport,
+   the rail renders (47 rows), and exactly 2 base buttons exist.
+5. **Mission page template v2.** build-phase3.mjs now renders structured
+   blocks — Rewards (prep box, from `reward`), Unlocks (prep box list, from
+   `unlocks`), Point of no return (warn box, from `ponr`) — under a
+   "Rewards, unlocks & warnings" heading, replacing the fact table on all
+   chapters' pages. missions.json carries NO objectives, fail-state or
+   troubleshooting fields on any of the 96 records, so those blocks were
+   not built and nothing was invented; spoiler-gated briefs and the honest
+   walkthrough-status text are byte-for-byte the previous rendering.
+   Coverage check: exactly the 21 missions with sourced reward/unlocks/ponr
+   data carry the blocks heading (Chapter 3: 3 rewards + 3 unlocks across
+   its 25 pages; its other 22 pages keep the brief/status only).
+6. **Changelog** entry dated 2026-11-28 added at the top of the generated
+   changelog (poster removal + rationale, Premium dormancy, secrets
+   filters, mission blocks, phone polish), byline Baxter McDonnell ·
+   NextEleven; a matching one-liner tops the homepage "Latest changes".
+
+QA (all local): node --check app.js OK. qa-phase1 (fresh profile): boot,
+story dialog, ticks write+persist across reload, tabs, map-match, deep
+link — pass (2 ERR_TUNNEL photo-proxy errors, the known test-rig noise).
+qa-phase2: nav identical on all sampled pages, sitemap 363, dialog + hub
+pickers, tick persistence, 0 app errors. qa-phase3: all sampled routes,
+rail/Only/100%-only/core-off (167→156→4,883), v1 notebook compat, v2
+export checksum, import merge + snapshot, QR, transfer, deep link — pass
+(the 1 non-tunnel error is the known QA-stub blob artifact). qa-polish
+(new): sitemap 363/363 routes 200; poster fallback, base switching,
+day/night, premium dormancy, secrets filters, phone viewport — all pass,
+0 app errors. premium.js sha256 b2a37edcea80a792… and community.json
+a6ddcb11bffae1e4… byte-identical to before the pass. New cache stamp:
+leonida-fieldnotes-0ed352c7006bace2.
