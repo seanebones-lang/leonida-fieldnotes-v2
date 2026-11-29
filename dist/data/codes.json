@@ -1,1 +1,1207 @@
-{"checked":"2026-11-28","codes":[{"code":"092319","context":"Opens the Party House garage in Key Lento, where the Invetero Spiderweb Coquette waits (Standard tracker — sell it at Pay 'n' Spray, not Moses). The code is also written on a photo on the wall inside the house. Location dispute: Polygon places the house in north Key Lento (Dolphin Dr in fan summaries); RadioTimes, GTA6Info and gta.guide say south-east Key Lento. The code is confirmed; the compass point is not.","id":"code-party-house","kind":"fixed","name":"Party House garage, Key Lento","source":{"author":"Polygon / RadioTimes / GTA6Info / gta.guide","title":"Door and garage code lists","url":"https://www.polygon.com/gta-6-standout-vehicles-key-lento-locations-list-grand-theft-auto/"},"tier":"confirmed"},{"code":"0420","context":"Hidden lab inside the Moonstone Boutique, used in the Chapter 1 mission Lab Fees.","id":"code-moonstone-lab","kind":"fixed","name":"Moonstone Boutique hidden lab","source":{"author":"Space4Games + code lists","title":"Lab Fees codes","url":"https://www.radiotimes.com/technology/gaming/gta-6-door-codes-list/"},"tier":"confirmed"},{"code":"7700","context":"Brian's lockup, used in the Chapter 1 mission Lab Fees.","id":"code-brians-lockup","kind":"fixed","name":"Brian's lockup","source":{"author":"Space4Games + code lists","title":"Lab Fees codes","url":"https://www.radiotimes.com/technology/gaming/gta-6-door-codes-list/"},"tier":"confirmed"},{"code":"2727","context":"The shed north-east of Grayson holding the Declasse Vamos — one of Moses' six named steal-to-order jobs ($4,200).","id":"code-vamos-shed","kind":"fixed","name":"Vamos shed, NE of Grayson","source":{"author":"Exputer / HeistAtlas / PlayerManual","title":"Moses' named jobs","url":"https://gta.exputer.com/gta-6/guides/sell-cars-to-moses/"},"tier":"confirmed"},{"code":"1122","context":"Reported by a single creator's own-capture robbery run at the Saber Shipping Facility gang hideout ($21,820 total take). One source — try it, don't trust it.","id":"code-saber-shipping-safe","kind":"fixed","name":"Saber Shipping Facility safe","source":{"author":"YouTube creator run (single-source)","title":"GTA 6 EASY Money at Saber Shipping Facility","url":"https://www.youtube.com/watch?v=DSbJ98YV2zk"},"tier":"single-source"},{"code":null,"context":"The underground lab under Southpoint Airfield, reached after the UFO abduction and dream chain near the Starlet Motel. Guides print three different codes — 2314, 2341 and 2134 — which strongly suggests the code is shown in your own dream sequence and may differ per player. Read it in the dream; do not trust any printed one, including ours. The lab's reward is reported as a permanent boost to health, stamina and focus.","id":"code-alien-lab","kind":"disputed","name":"Alien lab, Southpoint Airfield","source":{"author":"GuideDistrict / gta.guide","title":"Alien lab and the abduction chain","url":"https://gta.guide"},"tier":"disputed"},{"code":null,"context":"Safe codes inside repeatable robberies (jewellery stores, banks, payday loans) are randomised per visit. No published list can work — anyone selling one is selling fiction. Story and hideout codes (above) are the fixed ones.","id":"code-robbery-safes","kind":"randomised","name":"Robbery safe codes","source":{"author":"GuideDistrict","title":"Robbing Banks, Jewelry Stores and Armored Trucks","url":"https://guidedistrict.com/en/gta-6/money/rob-banks-and-jewelry-stores/"},"tier":"confirmed"}],"intro":"Two kinds of code exist in GTA VI, and a page that mixes them up is lying to you. Story and hideout codes are fixed — the same in every game. Robbery safe codes are randomised per visit. One more caveat, from OP.GG: some codes “may differ in your game” — a single-source warning we pass on as-is.","keyItems":[{"effect":"Opens locked ordinary cars without smashing a window or setting off the alarm — a right-stick sweet-spot minigame; the indicator turns pink in the zone. Does not start the engine, and does not work on keyless cars.","id":"item-slim-jim","name":"Slim Jim","source":{"author":"RareThief / GameRant","title":"How to get the Slim Jim","url":"https://rarethief.com/how-to-get-the-slim-jim-in-gta-vi/"},"tier":"confirmed","unlock":"Chapter 2, mission Moses — in a crate beside the red toolbox in Moses' yard"},{"effect":"Silently picks building door locks — the quiet back-door entry for jewellery stores. It works on doors, not cars.","id":"item-snap-gun","name":"Snap Gun","source":{"author":"Space4Games / GameRant","title":"Gadget and tool unlocks","url":"https://space4games.com/en/games-en/gta-6-gadgets-tools-unlock-guide/"},"tier":"confirmed","unlock":"Chapter 3, after completing one Yasmani jewelry job (deliver the Richardson Jewelry diamond ring). One guide ties it to Dubious Provenance instead — same chapter, same job line."},{"effect":"Clones keyless-car keys from your phone (Randy sends key_cloner_v1.6.9). Applies to both protagonists, permanently. The only way into advanced-tracker cars — which are also the only cars Randy buys.","id":"item-key-cloner","name":"Key Cloner","source":{"author":"PowerPyx / Polygon","title":"Clonin' Keys, Makin' Gs walkthrough","url":"https://www.powerpyx.com/gta-6-clonin-keys-makin-gs-steal-the-zorrusso-for-randy-walkthrough/"},"tier":"confirmed","unlock":"Chapter 3, mission Steal the Zorrusso for Randy (available after Crosstown Traffic)"},{"effect":"Neutralises dye packs so fences will take marked bills from banks and Payday Loans. Without it, marked money is dead weight.","id":"item-dye-pack-jammer","name":"Dye Pack Jammer","source":{"author":"Game8","title":"List of Main Missions and Story Walkthrough","url":"https://game8.co/games/gta-6/archives/638071"},"tier":"confirmed","unlock":"Chapter 3, mission Credit Check"}],"schemaVersion":1}
+{
+ "checked": "2026-11-28",
+ "codes": [
+  {
+   "code": "092319",
+   "context": "Opens the Party House garage in Key Lento, where the Invetero Spiderweb Coquette waits (Standard tracker — sell it at Pay 'n' Spray, not Moses). The code is also written on a photo on the wall inside the house. Location dispute: Polygon places the house in north Key Lento (Dolphin Dr in fan summaries); RadioTimes, GTA6Info and gta.guide say south-east Key Lento. The code is confirmed; the compass point is not.",
+   "id": "code-party-house",
+   "kind": "fixed",
+   "name": "Party House garage, Key Lento",
+   "source": {
+    "author": "Polygon / RadioTimes / GTA6Info / gta.guide",
+    "title": "Door and garage code lists",
+    "url": "https://www.polygon.com/gta-6-standout-vehicles-key-lento-locations-list-grand-theft-auto/"
+   },
+   "tier": "confirmed"
+  },
+  {
+   "code": "0420",
+   "context": "Hidden lab inside the Moonstone Boutique, used in the Chapter 1 mission Lab Fees.",
+   "id": "code-moonstone-lab",
+   "kind": "fixed",
+   "name": "Moonstone Boutique hidden lab",
+   "source": {
+    "author": "Space4Games + code lists",
+    "title": "Lab Fees codes",
+    "url": "https://www.radiotimes.com/technology/gaming/gta-6-door-codes-list/"
+   },
+   "tier": "confirmed"
+  },
+  {
+   "code": "7700",
+   "context": "Brian's lockup, used in the Chapter 1 mission Lab Fees.",
+   "id": "code-brians-lockup",
+   "kind": "fixed",
+   "name": "Brian's lockup",
+   "source": {
+    "author": "Space4Games + code lists",
+    "title": "Lab Fees codes",
+    "url": "https://www.radiotimes.com/technology/gaming/gta-6-door-codes-list/"
+   },
+   "tier": "confirmed"
+  },
+  {
+   "code": "2727",
+   "context": "The shed north-east of Grayson holding the Declasse Vamos — one of Moses' six named steal-to-order jobs ($4,200).",
+   "id": "code-vamos-shed",
+   "kind": "fixed",
+   "name": "Vamos shed, NE of Grayson",
+   "source": {
+    "author": "Exputer / HeistAtlas / PlayerManual",
+    "title": "Moses' named jobs",
+    "url": "https://gta.exputer.com/gta-6/guides/sell-cars-to-moses/"
+   },
+   "tier": "confirmed"
+  },
+  {
+   "code": "1122 / 1965",
+   "context": "Guardia Brothers gang hideout, Vice City. Guides disagree: GameRant’s master list and a creator’s own-capture run print 1122, while other guides print 1965 (the number also reported for Casa Guardia). Try 1122 first; if it fails, the code is written inside the hideout in your game.",
+   "id": "code-saber-shipping-safe",
+   "kind": "disputed",
+   "name": "Saber Shipping Facility safe",
+   "source": {
+    "title": "All GTA 6 Safe Codes, Door Codes, Laptop Passwords",
+    "author": "GameRant",
+    "url": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
+   },
+   "tier": "disputed"
+  },
+  {
+   "code": null,
+   "context": "The underground lab under Southpoint Airfield, reached after the UFO abduction and dream chain near the Starlet Motel. Guides print three different codes — 2314, 2341 and 2134 — which strongly suggests the code is shown in your own dream sequence and may differ per player. Read it in the dream; do not trust any printed one, including ours. The lab's reward is reported as a permanent boost to health, stamina and focus.",
+   "id": "code-alien-lab",
+   "kind": "disputed",
+   "name": "Alien lab, Southpoint Airfield",
+   "source": {
+    "author": "GuideDistrict / gta.guide",
+    "title": "Alien lab and the abduction chain",
+    "url": "https://gta.guide"
+   },
+   "tier": "disputed"
+  },
+  {
+   "code": null,
+   "context": "Safe codes inside repeatable robberies (jewellery stores, banks, payday loans) are randomised per visit. No published list can work — anyone selling one is selling fiction. Story and hideout codes (above) are the fixed ones.",
+   "id": "code-robbery-safes",
+   "kind": "randomised",
+   "name": "Robbery safe codes",
+   "source": {
+    "author": "GuideDistrict",
+    "title": "Robbing Banks, Jewelry Stores and Armored Trucks",
+    "url": "https://guidedistrict.com/en/gta-6/money/rob-banks-and-jewelry-stores/"
+   },
+   "tier": "confirmed"
+  },
+  {
+   "id": "code-delights-safe",
+   "name": "Delights Cabaret office safe (Frankie’s office)",
+   "code": "2008",
+   "kind": "fixed",
+   "tier": "confirmed",
+   "context": "Chapter 2 mission Afternoon Delight, Port Gellhorn. Marked bills inside.",
+   "source": {
+    "title": "All GTA 6 Safe Codes, Door Codes, Laptop Passwords",
+    "author": "GameRant",
+    "url": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
+   }
+  },
+  {
+   "id": "code-casa-de-empeno",
+   "name": "Casa de Empeño safe",
+   "code": "1680",
+   "kind": "fixed",
+   "tier": "confirmed",
+   "context": "Chapter 3, Yasmani’s Jewelry Jobs — back-room safe holding the buffalo skull chain. Job code: outside the job, this store’s safe is randomised.",
+   "source": {
+    "title": "All GTA 6 Safe Codes, Door Codes, Laptop Passwords",
+    "author": "GameRant",
+    "url": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
+   }
+  },
+  {
+   "id": "code-richardson-jewelry",
+   "name": "Richardson Jewelry & Diamonds safe",
+   "code": "6815",
+   "kind": "fixed",
+   "tier": "confirmed",
+   "context": "Chapter 3, Yasmani’s Jewelry Jobs — central-room safe holding the diamond ring. Job code only.",
+   "source": {
+    "title": "All GTA 6 Safe Codes, Door Codes, Laptop Passwords",
+    "author": "GameRant",
+    "url": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
+   }
+  },
+  {
+   "id": "code-donovan-banks",
+   "name": "Donovan Banks & Co. safe",
+   "code": "0104",
+   "kind": "fixed",
+   "tier": "confirmed",
+   "context": "Chapter 3, Yasmani’s Jewelry Jobs — back-room safe holding the amethyst necklace. Keep the leading zero. Job code only.",
+   "source": {
+    "title": "All GTA 6 Safe Codes, Door Codes, Laptop Passwords",
+    "author": "GameRant",
+    "url": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
+   }
+  },
+  {
+   "id": "code-petes-hangar",
+   "name": "Pete’s hangar safe, Sundown Private Airfield",
+   "code": "3718",
+   "kind": "fixed",
+   "tier": "confirmed",
+   "context": "Pilot Pete’s Passing the Torch mission, Chapter 4. Given during the mission.",
+   "source": {
+    "title": "All GTA 6 Safe Codes, Door Codes, Laptop Passwords",
+    "author": "GameRant",
+    "url": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
+   }
+  },
+  {
+   "id": "code-brooks-boatworks",
+   "name": "Brooks Boatworks safe",
+   "code": "6823",
+   "kind": "fixed",
+   "tier": "confirmed",
+   "context": "Kolt & Associates gang hideout, Port Gellhorn. The wall map upstairs lists this code plus La Cascara (6969) and Kingpin Bowling (0300) — do Brooks first.",
+   "source": {
+    "title": "All GTA 6 Safe Codes, Door Codes, Laptop Passwords",
+    "author": "GameRant",
+    "url": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
+   }
+  },
+  {
+   "id": "code-la-cascara",
+   "name": "La Cascara Motel safe",
+   "code": "6969",
+   "kind": "fixed",
+   "tier": "confirmed",
+   "context": "Kolt & Associates gang hideout, Port Gellhorn. Clue is the wall map at Brooks Boatworks.",
+   "source": {
+    "title": "All GTA 6 Safe Codes, Door Codes, Laptop Passwords",
+    "author": "GameRant",
+    "url": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
+   }
+  },
+  {
+   "id": "code-kingpin-bowling",
+   "name": "Kingpin Bowling safe",
+   "code": "0300",
+   "kind": "fixed",
+   "tier": "confirmed",
+   "context": "Kolt & Associates gang hideout, Port Gellhorn — back-office safe. Clue is the wall map at Brooks Boatworks. (A variant “0330” circulates in summaries; no guide prints it — 0300 is the corroborated code.)",
+   "source": {
+    "title": "All GTA 6 Safe Codes, Door Codes, Laptop Passwords",
+    "author": "GameRant",
+    "url": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
+   }
+  },
+  {
+   "id": "code-sunrise-rv",
+   "name": "Sunrise RV Park dock warehouse safe",
+   "code": "6769",
+   "kind": "fixed",
+   "tier": "confirmed",
+   "context": "Kingfishers gang hideout, Cottonmouth Lake.",
+   "source": {
+    "title": "All GTA 6 Safe Codes, Door Codes, Laptop Passwords",
+    "author": "GameRant",
+    "url": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
+   }
+  },
+  {
+   "id": "code-nova-junkyard",
+   "name": "Nova Auto Junkyard safe",
+   "code": "7777",
+   "kind": "fixed",
+   "tier": "confirmed",
+   "context": "Marabunta Grande (M7) gang hideout, Hamlet. Written on the wall behind the safe.",
+   "source": {
+    "title": "All GTA 6 Safe Codes, Door Codes, Laptop Passwords",
+    "author": "GameRant",
+    "url": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
+   }
+  },
+  {
+   "id": "code-farm-fix",
+   "name": "Farm Fix meth lab safe",
+   "code": "2121",
+   "kind": "fixed",
+   "tier": "confirmed",
+   "context": "Final Chapter gang hideout, McKittrick Farm.",
+   "source": {
+    "title": "All GTA 6 Safe Codes, Door Codes, Laptop Passwords",
+    "author": "GameRant",
+    "url": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
+   }
+  },
+  {
+   "id": "code-janjaks-garage",
+   "name": "Janjak’s Garage safe",
+   "code": "4444",
+   "kind": "fixed",
+   "tier": "confirmed",
+   "context": "San4San gang hideout, La Perle, Vice City.",
+   "source": {
+    "title": "All GTA 6 Safe Codes, Door Codes, Laptop Passwords",
+    "author": "GameRant",
+    "url": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
+   }
+  },
+  {
+   "id": "code-sneaker-trade",
+   "name": "Illegal Sneaker Trade safe (Drip Drops)",
+   "code": "4124",
+   "kind": "fixed",
+   "tier": "confirmed",
+   "context": "San4San gang hideout, Vice City.",
+   "source": {
+    "title": "All GTA 6 Safe Codes, Door Codes, Laptop Passwords",
+    "author": "GameRant",
+    "url": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
+   }
+  },
+  {
+   "id": "code-saber-yard",
+   "name": "Saber Shipping Yard office safe",
+   "code": "8046",
+   "kind": "fixed",
+   "tier": "confirmed",
+   "context": "Guardia Brothers gang hideout, Little Cuba, Vice City.",
+   "source": {
+    "title": "All GTA 6 Safe Codes, Door Codes, Laptop Passwords",
+    "author": "GameRant",
+    "url": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
+   }
+  },
+  {
+   "id": "code-palmer-warehouse",
+   "name": "Palmer Fishing Warehouse safe",
+   "code": "1886",
+   "kind": "fixed",
+   "tier": "confirmed",
+   "context": "La Polilla Negra gang hideout — upstairs safe.",
+   "source": {
+    "title": "All GTA 6 Safe Codes, Door Codes, Laptop Passwords",
+    "author": "GameRant",
+    "url": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
+   }
+  },
+  {
+   "id": "code-cottonmouth-trailer",
+   "name": "Cottonmouth Lake abandoned trailer safe",
+   "code": "44017",
+   "kind": "fixed",
+   "tier": "confirmed",
+   "context": "Five digits. The clue is marked on the postcards and photos on the trailer bedroom wall. Holds a Los Santos Pounders card and cash.",
+   "source": {
+    "title": "All GTA 6 Safe Codes, Door Codes, Laptop Passwords",
+    "author": "GameRant",
+    "url": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
+   }
+  },
+  {
+   "id": "code-pelican-safe",
+   "name": "Pelican Valley research outpost safe (Titanvault)",
+   "code": "0072",
+   "kind": "fixed",
+   "tier": "confirmed",
+   "context": "Grassrivers secret. Holds cash and the note with the dock door code (0212).",
+   "source": {
+    "title": "All GTA 6 Safe Codes, Door Codes, Laptop Passwords",
+    "author": "GameRant",
+    "url": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
+   }
+  },
+  {
+   "id": "code-pelican-computer",
+   "name": "Pelican Valley research outpost computer",
+   "code": "CLEAVES",
+   "kind": "fixed",
+   "tier": "confirmed",
+   "context": "Computer login password for the Pelican Valley research outpost. A password, not a keypad code.",
+   "source": {
+    "title": "All GTA 6 Safe Codes, Door Codes, Laptop Passwords",
+    "author": "GameRant",
+    "url": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
+   }
+  },
+  {
+   "id": "code-pelican-dock",
+   "name": "Pelican Valley dock door",
+   "code": "0212",
+   "kind": "fixed",
+   "tier": "confirmed",
+   "context": "Dock door keypad at the Pelican Valley outpost — Crabshack VF5 SMG and cash inside. The code is on the note inside the 0072 safe.",
+   "source": {
+    "title": "All GTA 6 Safe Codes, Door Codes, Laptop Passwords",
+    "author": "GameRant",
+    "url": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
+   }
+  },
+  {
+   "id": "code-marbelle-hotel",
+   "name": "Marbelle Hotel safe",
+   "code": "955214",
+   "kind": "fixed",
+   "tier": "confirmed",
+   "context": "Six digits. Ground-floor safe in the Marbelle Hotel, Crosstown, Vice City (the “Silent Hill” hotel secret). The code is painted on the stairwell wall during the event and written in the notepad on the roof. Holds the Crowex Ambassador ‘Breakfast’ watch and cash.",
+   "source": {
+    "title": "Marbelle Hotel safe code (Polygon / TheGamer / Beebom / GameRant)",
+    "author": "Polygon / TheGamer / Beebom",
+    "url": "https://www.polygon.com/gta-6-silent-hill-hotel-easter-egg-location-marbelle-hotel-safe/"
+   }
+  },
+  {
+   "id": "code-del-rio-garage",
+   "name": "Del Rio Blvd garage",
+   "code": "92665",
+   "kind": "fixed",
+   "tier": "confirmed",
+   "context": "Garage keypad by Auntie’s Place, La Perle, Vice City — Vanessa’s Growler and a free garage inside. The clue is a message on the Bayside apartment laptop.",
+   "source": {
+    "title": "All GTA 6 Safe Codes, Door Codes, Laptop Passwords",
+    "author": "GameRant",
+    "url": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
+   }
+  },
+  {
+   "id": "code-scrumpy-orchard",
+   "name": "Father Scrumpy’s Red Apple Orchard garage",
+   "code": "360782",
+   "kind": "fixed",
+   "tier": "confirmed",
+   "context": "Six digits. Garage keypad in Kelly County — Declasse Applesauce Bobcat inside.",
+   "source": {
+    "title": "All GTA 6 Safe Codes, Door Codes, Laptop Passwords",
+    "author": "GameRant",
+    "url": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
+   }
+  },
+  {
+   "id": "code-black-eagle-door",
+   "name": "Black Eagle Warehouse office door",
+   "code": "789987",
+   "kind": "fixed",
+   "tier": "confirmed",
+   "context": "Office door keypad, Balsero, Vice City.",
+   "source": {
+    "title": "All GTA 6 Safe Codes, Door Codes, Laptop Passwords",
+    "author": "GameRant",
+    "url": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
+   }
+  },
+  {
+   "id": "code-black-eagle-safe",
+   "name": "Black Eagle Warehouse safe",
+   "code": "031462",
+   "kind": "fixed",
+   "tier": "confirmed",
+   "context": "Six digits, keep the leading zero. Holds the Black Eagle Import Kalinga .50.",
+   "source": {
+    "title": "All GTA 6 Safe Codes, Door Codes, Laptop Passwords",
+    "author": "GameRant",
+    "url": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
+   }
+  },
+  {
+   "id": "code-belville-laundromat",
+   "name": "Abandoned laundromat safe, Belville",
+   "code": "62412",
+   "kind": "fixed",
+   "tier": "confirmed",
+   "context": "Five digits. The code is written underneath a collectible card.",
+   "source": {
+    "title": "GTA 6 Safe Codes: Every Safe, Door and Keypad Code",
+    "author": "GTAScoop",
+    "url": "https://gtascoop.com/guides/gta-6-safe-codes/"
+   }
+  },
+  {
+   "id": "code-bunker-door",
+   "name": "President’s bunker door",
+   "code": "010317",
+   "kind": "fixed",
+   "tier": "confirmed",
+   "context": "Six digits. Bunker on the island just north of Waning Sands.",
+   "source": {
+    "title": "GTA 6 Safe Codes: Every Safe, Door and Keypad Code",
+    "author": "GTAScoop",
+    "url": "https://gtascoop.com/guides/gta-6-safe-codes/"
+   }
+  },
+  {
+   "id": "code-bunker-safe",
+   "name": "President’s safe",
+   "code": "2975",
+   "kind": "fixed",
+   "tier": "confirmed",
+   "context": "Inside the President’s bunker — holds Russo’s 1922 Pistol.",
+   "source": {
+    "title": "GTA 6 Safe Codes: Every Safe, Door and Keypad Code",
+    "author": "GTAScoop",
+    "url": "https://gtascoop.com/guides/gta-6-safe-codes/"
+   }
+  },
+  {
+   "id": "code-black-site-hatch",
+   "name": "IAA black site hatch",
+   "code": "085355",
+   "kind": "fixed",
+   "tier": "confirmed",
+   "context": "Six digits. Hatch south of the Ammu-Nation in North Mariana County — Cold War 556 rifle and a tank inside.",
+   "source": {
+    "title": "GTA 6 Safe Codes: Every Safe, Door and Keypad Code",
+    "author": "GTAScoop",
+    "url": "https://gtascoop.com/guides/gta-6-safe-codes/"
+   }
+  },
+  {
+   "id": "code-boobies-laptop",
+   "name": "Bayside apartment laptop (Boobie’s)",
+   "code": "MUFFINS QUEEN 15",
+   "kind": "fixed",
+   "tier": "confirmed",
+   "context": "Laptop login, typed word by word — dog photo (Muffins), painting (Queen), “Class of ’15” note. The laptop holds the message with the Del Rio garage code.",
+   "source": {
+    "title": "All GTA 6 Safe Codes, Door Codes, Laptop Passwords",
+    "author": "GameRant",
+    "url": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
+   }
+  },
+  {
+   "id": "code-casa-guardia",
+   "name": "Casa Guardia safe",
+   "code": "1965",
+   "kind": "fixed",
+   "tier": "reported",
+   "context": "Guardia Brothers hideout, Little Cuba. Printed by GameRant and GTAScoop, but one cross-check audit flags the number as needing a second check because it collides with the disputed Saber Shipping code — treat as reported.",
+   "source": {
+    "title": "All GTA 6 Safe Codes, Door Codes, Laptop Passwords",
+    "author": "GameRant",
+    "url": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
+   }
+  },
+  {
+   "id": "code-first-impressions-shutter",
+   "name": "First Impressions garage shutter (Raul’s garage)",
+   "code": "2404",
+   "kind": "fixed",
+   "tier": "reported",
+   "context": "Chapter 3 mission First Impressions — shutter keypad for the Schafter V12 getaway car. Two lists print it; one audit still files it as single-guide, so it sits at reported.",
+   "source": {
+    "title": "All GTA 6 Safe Codes, Door Codes, Laptop Passwords",
+    "author": "GameRant",
+    "url": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
+   }
+  },
+  {
+   "id": "code-rococo-rich",
+   "name": "Rococo Rich back-room safe",
+   "code": "5853",
+   "kind": "fixed",
+   "tier": "reported",
+   "context": "Yasmani’s Watch Job. Printed by GTAScoop only so far.",
+   "source": {
+    "title": "GTA 6 Safe Codes: Every Safe, Door and Keypad Code",
+    "author": "GTAScoop",
+    "url": "https://gtascoop.com/guides/gta-6-safe-codes/"
+   }
+  },
+  {
+   "id": "code-mall-rats",
+   "name": "Mall Rats jewelry store safe",
+   "code": "4207",
+   "kind": "fixed",
+   "tier": "reported",
+   "context": "Job code from the Mall Rats mission — both lists that print it warn it may vary per playthrough. Check the back-room wall in your own game.",
+   "source": {
+    "title": "GTA 6 Safe Codes: Every Safe, Door and Keypad Code",
+    "author": "GTAScoop",
+    "url": "https://gtascoop.com/guides/gta-6-safe-codes/"
+   }
+  },
+  {
+   "id": "code-kitty-litter",
+   "name": "Balsero Kitty Litter lab garage",
+   "code": "1999",
+   "kind": "fixed",
+   "tier": "reported",
+   "context": "Chapter 3 mission Take Out Kitty Litter. Printed by GameRant only so far.",
+   "source": {
+    "title": "All GTA 6 Safe Codes, Door Codes, Laptop Passwords",
+    "author": "GameRant",
+    "url": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
+   }
+  },
+  {
+   "id": "code-watson-bay",
+   "name": "Watson Bay Safehouse safe",
+   "code": "1819",
+   "kind": "fixed",
+   "tier": "reported",
+   "context": "La Polilla Negra hideout. Printed by GameRant; a cross-check audit still lists it as single-guide.",
+   "source": {
+    "title": "All GTA 6 Safe Codes, Door Codes, Laptop Passwords",
+    "author": "GameRant",
+    "url": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
+   }
+  },
+  {
+   "id": "code-slum-house",
+   "name": "Slum House safe",
+   "code": "9790",
+   "kind": "fixed",
+   "tier": "reported",
+   "context": "Vice City. Printed by GameRant only so far.",
+   "source": {
+    "title": "All GTA 6 Safe Codes, Door Codes, Laptop Passwords",
+    "author": "GameRant",
+    "url": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
+   }
+  },
+  {
+   "id": "code-stormy",
+   "name": "Stormy backroom safe",
+   "code": "7869",
+   "kind": "fixed",
+   "tier": "reported",
+   "context": "Printed by GameRant only so far.",
+   "source": {
+    "title": "All GTA 6 Safe Codes, Door Codes, Laptop Passwords",
+    "author": "GameRant",
+    "url": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
+   }
+  },
+  {
+   "id": "code-belpoint-shipwreck",
+   "name": "Belpoint Shipwreck safe",
+   "code": "4242",
+   "kind": "fixed",
+   "tier": "reported",
+   "context": "Printed by GameRant only so far.",
+   "source": {
+    "title": "All GTA 6 Safe Codes, Door Codes, Laptop Passwords",
+    "author": "GameRant",
+    "url": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
+   }
+  },
+  {
+   "id": "code-iaa-program-door",
+   "name": "IAA brainwashing-program keypad door",
+   "code": "090607",
+   "kind": "fixed",
+   "tier": "reported",
+   "context": "Inside the IAA black site. Printed by GTAScoop only so far.",
+   "source": {
+    "title": "GTA 6 Safe Codes: Every Safe, Door and Keypad Code",
+    "author": "GTAScoop",
+    "url": "https://gtascoop.com/guides/gta-6-safe-codes/"
+   }
+  },
+  {
+   "id": "code-russo-login",
+   "name": "President Russo computer login",
+   "code": "President Russo 0612",
+   "kind": "fixed",
+   "tier": "reported",
+   "context": "Computer login inside the black-site brainwashing program. Printed by GTAScoop only so far.",
+   "source": {
+    "title": "GTA 6 Safe Codes: Every Safe, Door and Keypad Code",
+    "author": "GTAScoop",
+    "url": "https://gtascoop.com/guides/gta-6-safe-codes/"
+   }
+  },
+  {
+   "id": "code-nancys-garage",
+   "name": "Nancy’s garage, NE of Grayson",
+   "code": "6156",
+   "kind": "fixed",
+   "tier": "reported",
+   "context": "Garage keypad in Lummox County — Nancy’s Crawler inside. Printed by GTAScoop only so far.",
+   "source": {
+    "title": "GTA 6 Safe Codes: Every Safe, Door and Keypad Code",
+    "author": "GTAScoop",
+    "url": "https://gtascoop.com/guides/gta-6-safe-codes/"
+   }
+  },
+  {
+   "id": "code-firewatch-shed",
+   "name": "Firewatch tower shed, Mount Kalaga",
+   "code": "69185 / 691865",
+   "kind": "disputed",
+   "tier": "disputed",
+   "context": "Shed keypad at the Mount Kalaga firewatch tower — holds the “Area 69” watch guard logbook. GameRant prints 69185 (five digits); ShowGamer and GTAScoop print “69185 or 691865”. Try 69185 first.",
+   "source": {
+    "title": "All GTA 6 Safe Codes, Door Codes, Laptop Passwords",
+    "author": "GameRant",
+    "url": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
+   }
+  }
+ ],
+ "intro": "Two kinds of code exist in GTA VI, and a page that mixes them up is lying to you. Story, hideout and secret codes are fixed — the same in every game. Robbery safe codes in ordinary stores, banks, pawn shops and payday loan offices are randomised per visit. One more caveat, from OP.GG: some codes “may differ in your game” — a single-source warning we pass on as-is. Every entry below carries its tier: Confirmed means two or more independent guides agree digit for digit; Reported means one source so far.",
+ "keyItems": [
+  {
+   "effect": "Opens locked ordinary cars without smashing a window or setting off the alarm — a right-stick sweet-spot minigame; the indicator turns pink in the zone. Does not start the engine, and does not work on keyless cars.",
+   "id": "item-slim-jim",
+   "name": "Slim Jim",
+   "source": {
+    "author": "RareThief / GameRant",
+    "title": "How to get the Slim Jim",
+    "url": "https://rarethief.com/how-to-get-the-slim-jim-in-gta-vi/"
+   },
+   "tier": "confirmed",
+   "unlock": "Chapter 2, mission Moses — in a crate beside the red toolbox in Moses' yard"
+  },
+  {
+   "effect": "Silently picks building door locks — the quiet back-door entry for jewellery stores. It works on doors, not cars.",
+   "id": "item-snap-gun",
+   "name": "Snap Gun",
+   "source": {
+    "author": "Space4Games / GameRant",
+    "title": "Gadget and tool unlocks",
+    "url": "https://space4games.com/en/games-en/gta-6-gadgets-tools-unlock-guide/"
+   },
+   "tier": "confirmed",
+   "unlock": "Chapter 3, after completing one Yasmani jewelry job (deliver the Richardson Jewelry diamond ring). One guide ties it to Dubious Provenance instead — same chapter, same job line."
+  },
+  {
+   "effect": "Clones keyless-car keys from your phone (Randy sends key_cloner_v1.6.9). Applies to both protagonists, permanently. The only way into advanced-tracker cars — which are also the only cars Randy buys.",
+   "id": "item-key-cloner",
+   "name": "Key Cloner",
+   "source": {
+    "author": "PowerPyx / Polygon",
+    "title": "Clonin' Keys, Makin' Gs walkthrough",
+    "url": "https://www.powerpyx.com/gta-6-clonin-keys-makin-gs-steal-the-zorrusso-for-randy-walkthrough/"
+   },
+   "tier": "confirmed",
+   "unlock": "Chapter 3, mission Steal the Zorrusso for Randy (available after Crosstown Traffic)"
+  },
+  {
+   "effect": "Neutralises dye packs so fences will take marked bills from banks and Payday Loans. Without it, marked money is dead weight.",
+   "id": "item-dye-pack-jammer",
+   "name": "Dye Pack Jammer",
+   "source": {
+    "author": "Game8",
+    "title": "List of Main Missions and Story Walkthrough",
+    "url": "https://game8.co/games/gta-6/archives/638071"
+   },
+   "tier": "confirmed",
+   "unlock": "Chapter 3, mission Credit Check"
+  }
+ ],
+ "schemaVersion": 1,
+ "cheatsIntro": "GTA VI has 61 cheat codes — corroborated by Tracker.gg, RockstarSpy, KeenGamer and GameX — and none of them work until you finish all 91 story missions. After the credits, each cheat still has its own milestone unlock. Enter one by opening the phone (D-pad Up), holding L1 (PS5) or LB (Xbox), pressing R1 or RB, then entering the D-pad sequence. Using a cheat disables trophies/achievements and saving for the rest of the session. Input tiers: Confirmed = the input was cross-confirmed on two or more named outlets in RockstarSpy’s 25 Nov audit; Reported = Tracker.gg and GameX print the identical input, but the wider audit still listed it as to-be-confirmed — try it, don’t trust it blindly.",
+ "cheats": [
+  {
+   "category": "Player",
+   "name": "$250,000",
+   "effect": "Instantly gives you $250,000",
+   "unlock": "Finish the story",
+   "input": "↑ → ↓ ← ↑ ← ↓ →",
+   "tier": "confirmed"
+  },
+  {
+   "category": "Player",
+   "name": "Drunk",
+   "effect": "Instantly makes you and your partner drunk",
+   "unlock": "Spend $2,500 on alcohol",
+   "input": "↑ ← → ↑ ↑ ← → ↑ ← →",
+   "tier": "confirmed"
+  },
+  {
+   "category": "Player",
+   "name": "Raise Heat Level",
+   "effect": "Raises your heat level across the map",
+   "unlock": "Escape a 3-star wanted level 25 times",
+   "input": "← ↓ → ↓ ↑ ↓ ↑",
+   "tier": "confirmed"
+  },
+  {
+   "category": "Player",
+   "name": "Raise Wanted Level",
+   "effect": "Raises your wanted level",
+   "unlock": "Escape a 3-star wanted level 50 times",
+   "input": "← ↓ → ↓ ↑ → ↑",
+   "tier": "confirmed"
+  },
+  {
+   "category": "Player",
+   "name": "Unlimited Focus",
+   "effect": "Focus never runs out",
+   "unlock": "Finish the story",
+   "input": "↓ ↑ ↑ ↓ ↑ ↓ ↑ ↓ ↑ →",
+   "tier": "confirmed"
+  },
+  {
+   "category": "Player",
+   "name": "No Fall Damage",
+   "effect": "Immune to fall damage",
+   "unlock": "Survive a freefall from 40 feet 20 times",
+   "input": "↓ ↑ ↑ ↑ ↑ ↑ ↑ ↑ ↓",
+   "tier": "reported"
+  },
+  {
+   "category": "Player",
+   "name": "Parachute",
+   "effect": "Adds a parachute to your loadout",
+   "unlock": "Complete 50 skydives or base jumps from 300 feet or higher",
+   "input": "→ ↑ ← ↑ → ↑ ← ↑ →",
+   "tier": "reported"
+  },
+  {
+   "category": "Player",
+   "name": "Body Armor",
+   "effect": "Adds body armor to your loadout",
+   "unlock": "Complete 100 workouts",
+   "input": "↓ ↑ ← ↑ ↑ ↑ ↑ ↑ ↓ ↓",
+   "tier": "confirmed"
+  },
+  {
+   "category": "Player",
+   "name": "Repair Vehicle",
+   "effect": "Fully repairs your current vehicle",
+   "unlock": "Get 1st place in 10 races at Gellhorn Raceway, Thrillbilly Mud Club and Boone Speedway",
+   "input": "→ ↓ ↓ → ↓ → → ↓",
+   "tier": "reported"
+  },
+  {
+   "category": "Player",
+   "name": "Unlimited Nitrous",
+   "effect": "Nitrous and fuel never run out",
+   "unlock": "Complete 50 stunt jumps",
+   "input": "→ ↓ ↓ → ↓ → → ←",
+   "tier": "reported"
+  },
+  {
+   "category": "Combat",
+   "name": "Max Ammo",
+   "effect": "Fills all ammo to maximum",
+   "unlock": "Win 25 bronze-or-better shooting-range medals (requirement disputed — one source says 20)",
+   "input": "↓ ↑ → ↓ ← ← ↑ ↑ ↓ ←",
+   "tier": "confirmed"
+  },
+  {
+   "category": "Combat",
+   "name": "Infinite Ammo",
+   "effect": "Ammo never runs out",
+   "unlock": "Win 25 silver-or-better shooting-range medals",
+   "input": "↓ ↑ → ↓ ← ← ↑ ↓ ↓ ↓",
+   "tier": "confirmed"
+  },
+  {
+   "category": "Combat",
+   "name": "No Reload",
+   "effect": "No need to reload",
+   "unlock": "Win 25 gold shooting-range medals",
+   "input": "↓ ↑ → ↓ ← ← ↑ ↓ ↓ ↑",
+   "tier": "confirmed"
+  },
+  {
+   "category": "Combat",
+   "name": "All Explosive Weapons",
+   "effect": "Adds all explosive weapons with full ammo",
+   "unlock": "Throw 100 grenades",
+   "input": "→ ↑ ← ↑ → ↑ ← ↑ ←",
+   "tier": "reported"
+  },
+  {
+   "category": "Combat",
+   "name": "Incendiary Ammo",
+   "effect": "All ammo is incendiary",
+   "unlock": "Burn 100 enemies with fire damage",
+   "input": "↓ ↑ → ↓ ← ↓ ↑ → ↓ ↓",
+   "tier": "reported"
+  },
+  {
+   "category": "Combat",
+   "name": "Exploding Bottles",
+   "effect": "All bottles explode when damaged",
+   "unlock": "Throw 100 molotovs",
+   "input": "↓ ↑ ← ← → ↓ ↓ ↑ ←",
+   "tier": "reported"
+  },
+  {
+   "category": "Combat",
+   "name": "Explosive Shotgun",
+   "effect": "Adds a Mason & Keen Shortstraw firing explosive shells",
+   "unlock": "Hit 100 enemies with explosive damage",
+   "input": "↓ ↑ → ↓ ← ↓ ↑ → ↓ ←",
+   "tier": "reported"
+  },
+  {
+   "category": "Combat",
+   "name": "Hauners H-AT",
+   "effect": "Adds a Hauners H-AT to your loadout",
+   "unlock": "Blow up 100 vehicles",
+   "input": "→ ↑ ← ↑ → ↑ ← ↑ ↑",
+   "tier": "reported"
+  },
+  {
+   "category": "Combat",
+   "name": "Attack Force",
+   "effect": "Bullets and melee attacks launch targets on impact",
+   "unlock": "Finish the story",
+   "input": "↓ ↑ ← ← → ↓ ↓ ↑ ↓",
+   "tier": "confirmed"
+  },
+  {
+   "category": "Combat",
+   "name": "Exploding Balls",
+   "effect": "Sports balls explode on impact",
+   "unlock": "Hit 20 enemies with explosive damage",
+   "input": "↓ ↑ ← ← → ↓ ↓ ↑ →",
+   "tier": "confirmed"
+  },
+  {
+   "category": "Combat",
+   "name": "Vehicle Force",
+   "effect": "Vehicle collisions launch targets",
+   "unlock": "Kill 25 enemies with a vehicle",
+   "input": "↓ ↑ ← ← → ↓ ← ↑ ↓",
+   "tier": "confirmed"
+  },
+  {
+   "category": "Vehicles",
+   "name": "Interstate Ambulance",
+   "effect": "Spawns an Interstate Ambulance",
+   "unlock": "Discover the Interstate Ambulance in the Progress menu",
+   "input": "← ↑ → ↓ ← → → →",
+   "tier": "reported"
+  },
+  {
+   "category": "Vehicles",
+   "name": "Airboat 09",
+   "effect": "Spawns an Airboat 09",
+   "unlock": "Complete 5 survival challenges",
+   "input": "← ↑ → ↓ ← ↓ ↑ →",
+   "tier": "reported"
+  },
+  {
+   "category": "Vehicles",
+   "name": "Bravado Banshee",
+   "effect": "Spawns a Bravado Banshee",
+   "unlock": "Complete all combat challenges",
+   "input": "← ↑ → ↓ ← → ↑ ←",
+   "tier": "reported"
+  },
+  {
+   "category": "Vehicles",
+   "name": "Tuff BMX",
+   "effect": "Spawns a Tuff BMX",
+   "unlock": "Complete 5 fitness challenges",
+   "input": "← ↑ → ↓ ← ← ↑ →",
+   "tier": "reported"
+  },
+  {
+   "category": "Vehicles",
+   "name": "Maibatsu Boomazoom",
+   "effect": "Spawns a Maibatsu Boomazoom",
+   "unlock": "Complete 5 shopping challenges",
+   "input": "← ↑ → ↓ ← ← ↑ ←",
+   "tier": "confirmed"
+  },
+  {
+   "category": "Vehicles",
+   "name": "Nagasaki Carbon RS",
+   "effect": "Spawns a Nagasaki Carbon RS",
+   "unlock": "Complete all exploration challenges",
+   "input": "← ↑ → ↓ ← ← ↑ ↑",
+   "tier": "reported"
+  },
+  {
+   "category": "Vehicles",
+   "name": "'65 Vapid Dominator",
+   "effect": "Spawns a '65 Vapid Dominator",
+   "unlock": "Complete all fitness challenges",
+   "input": "← ↑ → ↓ ← → ← →",
+   "tier": "reported"
+  },
+  {
+   "category": "Vehicles",
+   "name": "Progen Emerus",
+   "effect": "Spawns a Progen Emerus",
+   "unlock": "Complete all vehicle challenges",
+   "input": "← ↑ → ↓ ← → ↑ →",
+   "tier": "reported"
+  },
+  {
+   "category": "Vehicles",
+   "name": "Inflatable Flamingo",
+   "effect": "Spawns an Inflatable Flamingo",
+   "unlock": "Destroy 50 cocaine flamingos",
+   "input": "← ↑ → ↓ ← ↓ ↑ ↓",
+   "tier": "reported"
+  },
+  {
+   "category": "Vehicles",
+   "name": "MTL Pumper",
+   "effect": "Spawns an MTL Pumper",
+   "unlock": "Discover the MTL Pumper in the Progress menu",
+   "input": "← ↑ → ↓ ← → → ↑",
+   "tier": "confirmed"
+  },
+  {
+   "category": "Vehicles",
+   "name": "Vapid Stanier G2 Taxi",
+   "effect": "Spawns a Vapid Stanier G2 Taxi",
+   "unlock": "Complete 5 sports challenges",
+   "input": "← ↑ → ↓ ← → → ←",
+   "tier": "reported"
+  },
+  {
+   "category": "Vehicles",
+   "name": "Hauners P-996 Lazer",
+   "effect": "Spawns a Hauners P-996 Lazer",
+   "unlock": "Complete all challenges",
+   "input": "← ↑ → ↓ ← ↑ ↑ ↓",
+   "tier": "reported"
+  },
+  {
+   "category": "Vehicles",
+   "name": "HVY Bulldozer",
+   "effect": "Spawns an HVY Bulldozer",
+   "unlock": "Discover the HVY Bulldozer in the Progress menu",
+   "input": "← ↑ → ↓ ← → → ↓",
+   "tier": "confirmed"
+  },
+  {
+   "category": "Vehicles",
+   "name": "Lapwing Mallard",
+   "effect": "Spawns a Lapwing Mallard",
+   "unlock": "Complete 5 vehicle challenges",
+   "input": "← ↑ → ↓ ← ↑ ↑ ↑",
+   "tier": "reported"
+  },
+  {
+   "category": "Vehicles",
+   "name": "Brimstone Golfer",
+   "effect": "Spawns a Brimstone Golfer",
+   "unlock": "Complete all sports challenges",
+   "input": "← ↑ → ↓ ← → ↑ ↓",
+   "tier": "reported"
+  },
+  {
+   "category": "Vehicles",
+   "name": "Hauners Rhino Tank",
+   "effect": "Spawns a Hauners Rhino Tank",
+   "unlock": "Complete all survival challenges",
+   "input": "← ↑ → ↓ ← → ← ↑",
+   "tier": "reported"
+  },
+  {
+   "category": "Vehicles",
+   "name": "Maibatsu Sanchez",
+   "effect": "Spawns a Maibatsu Sanchez",
+   "unlock": "Complete 5 criminal challenges",
+   "input": "← ↑ → ↓ ← ← → ↑",
+   "tier": "reported"
+  },
+  {
+   "category": "Vehicles",
+   "name": "Nagasaki Sea Sparrow",
+   "effect": "Spawns a Nagasaki Sea Sparrow",
+   "unlock": "Complete 5 exploration challenges",
+   "input": "← ↑ → ↓ ← ↑ ↑ →",
+   "tier": "reported"
+  },
+  {
+   "category": "Vehicles",
+   "name": "Speeder 700 GT",
+   "effect": "Spawns a Speeder 700 GT",
+   "unlock": "Complete 5 combat challenges",
+   "input": "← ↑ → ↓ ← ↓ ↑ ↑",
+   "tier": "reported"
+  },
+  {
+   "category": "Vehicles",
+   "name": "Truffade Thrax",
+   "effect": "Spawns a Truffade Thrax",
+   "unlock": "Complete all shopping challenges",
+   "input": "← ↑ → ↓ ← → ↑ ↑",
+   "tier": "reported"
+  },
+  {
+   "category": "Vehicles",
+   "name": "Western Zombie Bobber",
+   "effect": "Spawns a Western Zombie Bobber",
+   "unlock": "Complete all criminal challenges",
+   "input": "← ↑ → ↓ ← ← ↑ ↓",
+   "tier": "reported"
+  },
+  {
+   "category": "Environment",
+   "name": "Move Time Forward",
+   "effect": "Moves the time of day forward",
+   "unlock": "Find 10 collectible watches",
+   "input": "↓ → ↑ ↓ → ↑ ↑",
+   "tier": "reported"
+  },
+  {
+   "category": "Environment",
+   "name": "Pause Time of Day",
+   "effect": "Pauses the time of day",
+   "unlock": "Find 20 collectible watches",
+   "input": "↓ → ↑ ↓ → ↑ ←",
+   "tier": "reported"
+  },
+  {
+   "category": "Environment",
+   "name": "Cycle Weather",
+   "effect": "Changes the weather",
+   "unlock": "Finish the story",
+   "input": "↓ → ↑ ↓ → ↑ →",
+   "tier": "confirmed"
+  },
+  {
+   "category": "Screen Filters",
+   "name": "Golden Hour",
+   "effect": "Golden filter with widescreen aspect ratio",
+   "unlock": "Spend 4 hours holding hands",
+   "input": "↓ ↓ ↑ → → ↑ ← ← ↑ ↑",
+   "tier": "reported"
+  },
+  {
+   "category": "Screen Filters",
+   "name": "Powdered Sugar",
+   "effect": "Turns the world white with sparkling highlights",
+   "unlock": "Scan all space debris with WAiNK",
+   "input": "↓ ↓ ↑ → → ↑ ← ← ↑ →",
+   "tier": "reported"
+  },
+  {
+   "category": "Screen Filters",
+   "name": "Pinhole",
+   "effect": "Pinhole camera filter",
+   "unlock": "Clear 25 gang operations with your partner",
+   "input": "↓ ↓ ↑ → → ↑ ← ← ↑ ↓",
+   "tier": "reported"
+  },
+  {
+   "category": "Screen Filters",
+   "name": "Neon Jungle",
+   "effect": "Neon highlights on the world",
+   "unlock": "Discover all 16 Girlypop vehicles",
+   "input": "↓ ↓ ↑ → → ↑ ← ← ↑ ←",
+   "tier": "reported"
+  },
+  {
+   "category": "Screen Filters",
+   "name": "Yesteryear",
+   "effect": "Black & white CRT TV filter",
+   "unlock": "Discover the Ridgeway",
+   "input": "↓ ↓ ↑ → → ↑ ← ← → ↑",
+   "tier": "reported"
+  },
+  {
+   "category": "Screen Filters",
+   "name": "Cataclysm",
+   "effect": "Fills the world with murky smoke",
+   "unlock": "Discover Martha's Vamos in the Progress menu",
+   "input": "↓ ↓ ↑ → → ↑ ← ← → →",
+   "tier": "confirmed"
+  },
+  {
+   "category": "Screen Filters",
+   "name": "Videotape",
+   "effect": "Videotape-style filter",
+   "unlock": "Complete 50 activities with your partner",
+   "input": "↓ ↓ ↑ → → ↑ ← ← → ↓",
+   "tier": "confirmed"
+  },
+  {
+   "category": "Screen Filters",
+   "name": "Dark Mirror",
+   "effect": "Flips the world upside down and turns it black",
+   "unlock": "Make $500,000 selling vehicles",
+   "input": "↓ ↓ ↑ → → ↑ ← ← → ←",
+   "tier": "confirmed"
+  },
+  {
+   "category": "Screen Filters",
+   "name": "Migraine",
+   "effect": "Blurred, distorted filter",
+   "unlock": "Survive 6 minutes with a 6-star wanted level",
+   "input": "↓ ↓ ↑ → → ↑ ← ← ↓ ↑",
+   "tier": "reported"
+  },
+  {
+   "category": "Screen Filters",
+   "name": "Dollhouse",
+   "effect": "Vivid filter with a narrow aspect ratio",
+   "unlock": "Spend 8 hours with your partner",
+   "input": "↓ ↓ ↑ → → ↑ ← ← ↓ →",
+   "tier": "confirmed"
+  },
+  {
+   "category": "Screen Filters",
+   "name": "Bubblegum",
+   "effect": "Turns the world purple and yellow with sparkling highlights",
+   "unlock": "Find all 24 Vice City Flamingos collectible cards",
+   "input": "↓ ↓ ↑ → → ↑ ← ← ↓ ↓",
+   "tier": "reported"
+  },
+  {
+   "category": "Screen Filters",
+   "name": "Fast Forward",
+   "effect": "Motion blur and accelerated clouds",
+   "unlock": "Complete 50 meditations",
+   "input": "↓ ↓ ↑ → → ↑ ← ← ↓ ←",
+   "tier": "reported"
+  },
+  {
+   "category": "Screen Filters",
+   "name": "Fisheye",
+   "effect": "Fisheye filter",
+   "unlock": "Catch 100 fish",
+   "input": "↓ ↓ ↑ → → ↑ ← ← ← ↑",
+   "tier": "reported"
+  },
+  {
+   "category": "Screen Filters",
+   "name": "Faded Glory",
+   "effect": "Colour CRT TV filter",
+   "unlock": "Rob 50 stores with your partner",
+   "input": "↓ ↓ ↑ → → ↑ ← ← ← →",
+   "tier": "confirmed"
+  },
+  {
+   "category": "Screen Filters",
+   "name": "Pixel Art",
+   "effect": "Pixelated filter",
+   "unlock": "Make $250,000 selling collectibles",
+   "input": "↓ ↓ ↑ → → ↑ ← ← ← ↓",
+   "tier": "reported"
+  },
+  {
+   "category": "Screen Filters",
+   "name": "Hellscape",
+   "effect": "Turns the world red and orange with heat haze",
+   "unlock": "Steal 100 cop vehicles",
+   "input": "↓ ↓ ↑ → → ↑ ← ← ← ←",
+   "tier": "reported"
+  }
+ ],
+ "cheatsSources": [
+  {
+   "title": "GTA 6 Cheats: All 61 Cheat Codes for PS5 & Xbox",
+   "author": "Tracker.gg",
+   "url": "https://tracker.gg/gta6/cheats"
+  },
+  {
+   "title": "GTA 6 Cheat Codes: All 61 Cheats and 21 Inputs",
+   "author": "RockstarSpy",
+   "url": "https://rockstarspy.com/gta-6/gta-6-cheats/"
+  },
+  {
+   "title": "GTA 6 Cheats: All 61 Cheat Codes (GameX)",
+   "author": "GameX",
+   "url": "https://gamex.jp/en/gta6/cheats"
+  },
+  {
+   "title": "GTA 6 — All Cheat Codes for PS5 and Xbox and How to Unlock Them",
+   "author": "KeenGamer",
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-cheat-codes-for-ps5-and-xbox-and-how-to-unlock-them/"
+  }
+ ]
+}
