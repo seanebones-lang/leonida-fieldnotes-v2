@@ -12,10 +12,11 @@
   /* Sunset-spectrum category colours, shared by the GPU pin layers. */
   const CAT_COLORS = {easter:'#ff7ad9',hidden:'#ffb25e',vehicle:'#ffd75e',garage:'#67e8f9',money:'#7bf1a8',collectible:'#a78bfa',service:'#2dd4bf',hotel:'#f9a8d4',residential:'#fda4af',retail:'#fbbf24',restaurant:'#fb923c',transportation:'#38bdf8',industrial:'#d6d3d1',government:'#93c5fd',leisure:'#e879f9',natural:'#4ade80',utilities:'#facc15',office:'#818cf8',public:'#f472b6',landmark:'#e2e8f0',personal:'#5eead4'};
   const colorMatch = ['match', ['get','category'], ...CATS.flatMap(c => [c, CAT_COLORS[c]]), '#e2e8f0'];
-  const fresh = () => ({schemaVersion:1,uiVersion:2,found:[],favorites:[],notes:{},pins:[],plan:[],revealed:[],pinOff:[],settings:{hideFound:false,spoilers:true,includeUnknown:true,favoritesOnly:false,day:true,baseMap:'fieldnotes'}});
+  const fresh = () => ({schemaVersion:1,uiVersion:2,found:[],favorites:[],notes:{},pins:[],plan:[],revealed:[],pinOff:[],settings:{hideFound:false,spoilers:true,includeUnknown:true,favoritesOnly:false,day:true,baseMap:'fieldnotes',coreOnly:true,hundredOnly:false}});
   let state = fresh(), readOnly = false, unreadable = '', catalog = [], byId = new Map(), selected = null;
   let view = 'explore', query = '', area = '', map, config, placing = false, pendingPosition;
   let storyData = null;
+  let storyNameFilter = '';
   let toastTimer, ready = false, mapReady = false, base = 'fieldnotes', hoverPopup = null;
   const validId = s => typeof s === 'string' && /^[a-zA-Z0-9_-]{1,120}$/.test(s) && !['__proto__','constructor','prototype'].includes(s);
   const cleanString = (s, max=5000) => typeof s === 'string' && s.length <= max;
@@ -75,6 +76,8 @@
       if(state.pinOff.includes(p.category)) return false;
       if(state.settings.hideFound && has('found',p.id)) return false;
       if(state.settings.favoritesOnly && !has('favorites',p.id)) return false;
+      if(state.settings.coreOnly && p.community) return false;
+      if(state.settings.hundredOnly && (p.community || p.category==='region')) return false;
       const hay=normalize([p.name,p.region,p.areaKey,p.sourceLabel,p.sourceCategory,p.category,({easter:'Easter eggs',hidden:'Hidden places',landmark:'Landmarks',region:'Areas regions',personal:'My pins',vehicle:'Free vehicles cars standout',garage:'Garages properties storage safehouse',money:'Money making cash selling payouts',collectible:'Collectibles sets',service:'Services unlocks tools apps',hotel:'Hotels lodging motels',residential:'Homes houses apartments residential',retail:'Shops stores retail commercial',restaurant:'Restaurants food dining fast food',transportation:'Transport transit stations airport trains buses',industrial:'Industrial factories warehouses',government:'Government civic offices',leisure:'Leisure entertainment nightlife',natural:'Nature parks lakes water',utilities:'Utilities power water services infrastructure',office:'Offices business',public:'Public civic churches schools',agriculture:'Farms agriculture rural'})[p.category],p.hint,...(p.tags||[])].filter(Boolean).join(' '));
       return !q || q.split(/\s+/).every(term=>hay.includes(term));
     }).sort((a,b)=>{const rank=p=>q&&normalize(p.name)===q?0:q&&normalize(p.name).startsWith(q)?1:p.hiddenByDefault?3:2;return rank(a)-rank(b)||a.name.localeCompare(b.name);});
@@ -264,7 +267,7 @@
       buildPinsPanel(); render();
       const id = new URLSearchParams(location.hash.slice(1)).get('place');
       if (id && validId(id) && byId.has(id)) selectPlace(id);
-      else { fitPlaces(catalog.filter(p=>p.position)); if (id && validId(id)) toast('That place is not in this atlas. Private pins are stored only on their original browser.'); }
+      else { fitPlaces(filtered().filter(p=>p.position)); if (id && validId(id)) toast('That place is not in this atlas. Private pins are stored only on their original browser.'); }
     });
   }
   const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -383,7 +386,7 @@
     }
     if(list.length>600) results.append(make('div','unmapped-note','Showing the first 600 of '+list.length+' places — narrow the search or pick a category to see the rest.'));
   }
-  function render() { refreshIndex();renderList();refreshMapData();renderProgress();updateNotebookCount();if(selected&&byId.has(selected))renderDetails(byId.get(selected)); }
+  function render() { refreshIndex();renderList();refreshMapData();renderProgress();updateRailCounts();updateNotebookCount();if(selected&&byId.has(selected))renderDetails(byId.get(selected)); }
   function setView(next) {
     view=next;state.pinOff=[];query='';area='';$('#area-select').value='';$('#search').value='';state.settings.favoritesOnly=false;$('#favorites-only').checked=false;
     $('.workspace').classList.add('browse-open');
@@ -413,6 +416,16 @@
       r.classList.toggle('is-off',!on);
       const sw=r.querySelector('.pin-switch'); if(sw) sw.setAttribute('aria-checked',String(on));
     });
+    document.querySelectorAll('.rail-row').forEach(r=>{
+      const on=!off.includes(r.dataset.category);
+      r.classList.toggle('is-off',!on);
+      const sw=r.querySelector('.pin-switch'); if(sw) sw.setAttribute('aria-checked',String(on));
+    });
+    const hf=$('#hide-found'), rhf=$('#rail-hide-found');
+    if(hf) hf.checked=state.settings.hideFound; if(rhf) rhf.checked=state.settings.hideFound;
+    const fo=$('#favorites-only'); if(fo) fo.checked=state.settings.favoritesOnly;
+    const rc=$('#rail-core'); if(rc) rc.checked=state.settings.coreOnly;
+    const rh=$('#rail-hundred'); if(rh) rh.checked=state.settings.hundredOnly;
   }
   function setPinOff(next) { state.pinOff=[...new Set(next)].filter(c=>CATS.includes(c)); persist(); syncFilterUI(); render(); }
   document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{ const c=b.dataset.filter; setPinOff(c==='all'?[]:CATS.filter(x=>x!==c)); });
@@ -430,6 +443,58 @@
       list.append(row);
     }
     syncFilterUI();
+  }
+  /* ---------- Phase 3: grouped category rail (sidebar) ----------
+     One state, three synced controls: this rail, the map pins panel and the
+     More dialog all read/write state.pinOff + state.settings. The rail adds
+     found/total progress per category, an "Only" isolate per row, the
+     verified-core and 100%-only filters, and Next unticked. */
+  const RAIL_GROUPS = [
+    ['Discoveries', ['easter','hidden','collectible']],
+    ['Wheels & work', ['vehicle','garage','transportation','service']],
+    ['Money & trade', ['money','retail','restaurant','office','industrial','utilities']],
+    ['The world', ['landmark','hotel','residential','leisure','natural','government','public']],
+    ['Mine', ['personal']],
+  ];
+  function buildRail() {
+    const box = $('#rail-groups'); if (!box) return; box.replaceChildren();
+    for (const [label, cats] of RAIL_GROUPS) {
+      box.append(make('h3','rail-group-label', label));
+      for (const c of cats) {
+        const row = make('div','rail-row pins-row'); row.dataset.category = c;
+        const name = make('button','pins-name', CAT_LABELS[c]); name.title = 'Show only ' + CAT_LABELS[c].toLowerCase();
+        name.onclick = () => setPinOff(CATS.filter(x => x !== c));
+        const sw = make('button','pin-switch'); sw.setAttribute('role','switch');
+        sw.setAttribute('aria-checked', String(!state.pinOff.includes(c))); sw.setAttribute('aria-label','Show ' + CAT_LABELS[c]);
+        sw.onclick = () => setPinOff(state.pinOff.includes(c) ? state.pinOff.filter(x => x !== c) : [...state.pinOff, c]);
+        row.append(make('span','result-symbol', symbols[c] || '◇'), name, make('span','rail-count',''), sw);
+        box.append(row);
+      }
+    }
+    syncFilterUI();
+  }
+  function updateRailCounts() {
+    const box = $('#rail-groups'); if (!box || !box.childNodes.length) return;
+    const places = currentPlaces();
+    box.querySelectorAll('.rail-row').forEach(r => {
+      const c = r.dataset.category;
+      const inCat = places.filter(p => p.category === c);
+      const f = inCat.filter(p => has('found', p.id)).length;
+      const span = r.querySelector('.rail-count'); if (span) span.textContent = f + '/' + inCat.length;
+    });
+    const cc = $('#core-count');
+    if (cc && catalog.length) cc.textContent = catalog.filter(p => !p.community).length + ' guides';
+  }
+  function nextUnticked() {
+    const pool = filtered().filter(p => p.position && !has('found', p.id));
+    if (!pool.length) return toast('Nothing unticked in this view — widen the filters or switch the core off.');
+    let origin = null;
+    if (selected && byId.has(selected) && byId.get(selected).position) origin = byId.get(selected).position;
+    else if (mapReady && map) { const w = fromDisplay(map.getCenter()); origin = [w[0], w[1]]; }
+    let best = pool[0], bd = Infinity;
+    if (origin) for (const p of pool) { const d = Math.hypot(p.position[1] - origin[1], p.position[0] - origin[0]); if (d < bd) { bd = d; best = p; } }
+    selectPlace(best.id);
+    toast('Next unticked: ' + displayName(best));
   }
   const pinsPanel=$('#pins-panel');
   if(pinsPanel) {
@@ -470,7 +535,7 @@
     const box = $('#search-results'); if (!box) return;
     const q = normalize(query).trim();
     if (q.length < 2) { closeSearchResults(); return; }
-    const pool = currentPlaces().filter(p=>!state.pinOff.includes(p.category));
+    const pool = currentPlaces().filter(p=>!state.pinOff.includes(p.category) && !(state.settings.coreOnly && p.community));
     const scored = [];
     for (const p of pool) { const s = fuzzyScore(p.name, q); if (s) scored.push({p, s}); }
     scored.sort((a,b)=>b.s-a.s || a.p.name.localeCompare(b.p.name));
@@ -515,9 +580,13 @@
   $('#show-results').onclick=()=>{$('.workspace').classList.toggle('browse-open');};
   $('#clear-search').onclick=()=>{query='';area='';$('#search').value='';$('#area-select').value='';closeSearchResults();clearScope();closeDetails();render();fitPlaces(catalog.filter(p=>p.position));$('.workspace').classList.remove('browse-open');persist();};
   $('#area-select').onchange=e=>{area=e.target.value;query='';$('#search').value='';closeSearchResults();clearScope();closeDetails();render();if(!fitPlaces(filtered().filter(p=>p.position))&&area)toast('This area has a guide only; no reliable mapped points yet.');$('.workspace').classList.remove('browse-open');};
-  for(const [id,key] of [['hide-found','hideFound'],['favorites-only','favoritesOnly']]) {$('#'+id).checked=state.settings[key];$('#'+id).onchange=e=>{state.settings[key]=e.target.checked;persist();render();};}
+  for(const [id,key] of [['hide-found','hideFound'],['favorites-only','favoritesOnly']]) {$('#'+id).checked=state.settings[key];$('#'+id).onchange=e=>{state.settings[key]=e.target.checked;persist();syncFilterUI();render();};}
+  { const rhf=$('#rail-hide-found'); if(rhf) rhf.onchange=e=>{state.settings.hideFound=e.target.checked;persist();syncFilterUI();render();};
+    const rh=$('#rail-hundred'); if(rh) rh.onchange=e=>{state.settings.hundredOnly=e.target.checked;persist();syncFilterUI();render();if(e.target.checked)toast('100% view: only the sourced guides that count toward completion.');};
+    const rc=$('#rail-core'); if(rc) rc.onchange=e=>{state.settings.coreOnly=e.target.checked;persist();syncFilterUI();render();toast(e.target.checked?'Verified core: sourced guides only.':'Full atlas: community landmarks included.');};
+    const nu=$('#next-unticked'); if(nu) nu.onclick=()=>nextUnticked(); }
   $('#discover-secrets').onclick=()=>setView('secrets');$('#mobile-browse').onclick=()=>$('.workspace').classList.add('browse-open');$('#mobile-close').onclick=()=>$('.workspace').classList.remove('browse-open');
-  $('.about-open').onclick=()=>$('#about-dialog').showModal();$('#data-open').onclick=()=>$('#data-dialog').showModal();$('#more-open').onclick=()=>$('#more-dialog').showModal();
+  $('.about-open').onclick=()=>$('#about-dialog').showModal();$('#data-open').onclick=()=>{renderBackups();buildTransferUI();$('#data-dialog').showModal();};$('#more-open').onclick=()=>$('#more-dialog').showModal();
   $('#add-pin').onclick=addPinMode;$('#cancel-pin').onclick=stopPinMode;$('#close-pin').onclick=()=>$('#pin-dialog').close();
   $('#pin-form').onsubmit=e=>{e.preventDefault();if(!pendingPosition)return; if(state.pins.length>=500)return toast('This notebook supports up to 500 private pins. Export a backup before starting another.');const id='personal-'+(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36));state.pins.push({id,name:$('#pin-name').value.trim().slice(0,100),note:$('#pin-note').value.slice(0,5000),position:pendingPosition});if($('#pin-note').value)state.notes[id]=$('#pin-note').value.slice(0,5000);const saved=persist();$('#pin-dialog').close();buildPinsPanel();setView('explore');render();selectPlace(id,false);toast(saved?'Private pin saved to your notebook.':'Private pin kept for this session. Export a backup to keep it.');};
   $('#fit-map').onclick=()=>{fitPlaces(catalog.filter(p=>p.position));};
@@ -563,13 +632,99 @@
   }
   $('#trail-eggs').onclick=()=>loadTrail('eggs');
   $('#trail-cars').onclick=()=>loadTrail('cars');
-  $('#export-backup').onclick=()=>download('fieldnotes-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({...state,exportedAt:new Date().toISOString()},null,2));
+  /* ---------- Phase 3: notebook safety ----------
+     Exports are a versioned, checksummed v2 envelope around the SAME notebook
+     state object (schemaVersion 1, same key/shape — validateBackup reads it
+     unchanged). v1 exports (bare state + exportedAt) still import. Imports
+     merge, never overwrite. Rolling snapshots live under their own key and
+     never touch the notebook key. Transfer links carry found+favorites only. */
+  const BACKUPS_KEY = 'leonida-fieldnotes:backups';
+  function fnv1a(str) { let h = 0x811c9dc5; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); }
+  function notebookChecksum(nb) { return fnv1a(JSON.stringify(nb)); }
+  function readBackups() { try { const raw = localStorage.getItem(BACKUPS_KEY); const list = raw ? JSON.parse(raw) : []; return Array.isArray(list) ? list.filter(b => b && typeof b.at === 'string' && b.data) : []; } catch { return []; } }
+  function snapshotBackup(reason) {
+    try {
+      const list = readBackups();
+      list.unshift({ at: new Date().toISOString(), reason, data: JSON.parse(JSON.stringify(state)) });
+      localStorage.setItem(BACKUPS_KEY, JSON.stringify(list.slice(0, 3)));
+    } catch { /* storage full/unavailable: the notebook itself is untouched */ }
+  }
+  function maybeDailySnapshot() {
+    const today = new Date().toISOString().slice(0, 10);
+    if (!readBackups().some(b => b.at.slice(0, 10) === today)) snapshotBackup('daily');
+  }
+  function renderBackups() {
+    const box = $('#backup-list'); if (!box) return; box.replaceChildren();
+    const list = readBackups();
+    if (!list.length) { box.append(make('p','muted','No snapshots yet — one is taken daily, and before every import or clear.')); return; }
+    for (const b of list) {
+      const row = make('div','backup-row');
+      const when = new Date(b.at);
+      row.append(make('span','backup-when', when.toLocaleDateString('en-GB') + ' ' + when.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) + ' · ' + b.reason));
+      const btn = make('button','secondary-button','Restore');
+      btn.onclick = () => {
+        if (!confirm('Restore this snapshot? It replaces this browser’s current notebook — a snapshot of the current one is taken first.')) return;
+        try {
+          snapshotBackup('before-restore');
+          state = validateBackup(JSON.parse(JSON.stringify(b.data)));
+          const saved = persist(); base = state.settings.baseMap || 'fieldnotes';
+          buildPinsPanel(); buildRail(); render(); renderBackups();
+          toast(saved ? 'Snapshot restored.' : 'Snapshot restored for this session only.');
+        } catch { toast('That snapshot could not be read. Nothing was changed.'); }
+      };
+      row.append(btn); box.append(row);
+    }
+  }
+  function buildTransferPayload() {
+    const raw = JSON.stringify({ v: 1, f: state.found, fav: state.favorites });
+    return btoa(unescape(encodeURIComponent(raw))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function buildTransferUI() {
+    const input = $('#transfer-link'); if (!input) return;
+    const url = location.origin + location.pathname + '#transfer=' + buildTransferPayload();
+    input.value = url;
+    const note = $('#transfer-note'); if (note) note.textContent = state.found.length + ' found · ' + state.favorites.length + ' favorites in this link.';
+    const qrBox = $('#transfer-qr'); if (!qrBox) return; qrBox.replaceChildren();
+    try {
+      if (!window.qrcode) throw new Error('qr unavailable');
+      const qr = window.qrcode(0, 'M'); qr.addData(url); qr.make();
+      const tmp = make('div'); tmp.innerHTML = qr.createSvgTag({ cellSize: 3, margin: 8, scalable: true });
+      if (tmp.firstChild) qrBox.append(tmp.firstChild);
+    } catch { qrBox.append(make('p','muted','This notebook is too large for a QR code — use the link, or a backup file.')); }
+    const copy = $('#transfer-copy');
+    if (copy) copy.onclick = async () => { try { await navigator.clipboard.writeText(url); if (note) note.textContent = 'Link copied — open it on the other device.'; } catch { input.select(); document.execCommand && document.execCommand('copy'); } };
+  }
+  function intakeTransfer() {
+    const payload = new URLSearchParams(location.hash.slice(1)).get('transfer');
+    if (!payload) return;
+    try {
+      const raw = decodeURIComponent(escape(atob(payload.replace(/-/g, '+').replace(/_/g, '/'))));
+      const data = JSON.parse(raw);
+      if (!data || data.v !== 1 || !Array.isArray(data.f) || !Array.isArray(data.fav)) throw new Error('bad transfer');
+      const known = id => validId(id) && (byId.has(id) || (storyData && (storyData.missions.missions.some(m => m.id === id) || storyData.missables.items.some(i => i.id === id))));
+      const addF = data.f.filter(known), addFav = data.fav.filter(known);
+      const before = state.found.length;
+      state.found = [...new Set([...state.found, ...addF])];
+      state.favorites = [...new Set([...state.favorites, ...addFav])];
+      persist(); render();
+      toast('Transferred: ' + (state.found.length - before) + ' new found places merged in. Nothing was overwritten.');
+    } catch { toast('That transfer link could not be read. Nothing was changed.'); }
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+  $('#export-backup').onclick=()=>{ const nb=JSON.parse(JSON.stringify(state)); download('fieldnotes-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({format:'fieldnotes-notebook',formatVersion:2,exportedAt:new Date().toISOString(),checksum:notebookChecksum(nb),notebook:nb},null,2)); };
   $('#export-raw').onclick=()=>download('fieldnotes-unreadable-backup.txt',unreadable,'text/plain');
   $('#import-backup').onchange=async e=>{
     const file=e.target.files[0];if(!file)return;
     try {
       if(file.size>16*1024*1024)throw new Error('Backup is too large (maximum 16 MB).');
-      const incoming=validateBackup(JSON.parse(await file.text()));
+      const parsed=JSON.parse(await file.text());
+      let incoming;
+      if (parsed && parsed.format==='fieldnotes-notebook') {
+        if (parsed.formatVersion!==2 || !parsed.notebook) throw new Error('Unsupported backup format version.');
+        if (notebookChecksum(parsed.notebook)!==parsed.checksum) throw new Error('Backup checksum mismatch — the file is damaged or was edited. Nothing was imported.');
+        incoming=validateBackup(parsed.notebook);
+      } else incoming=validateBackup(parsed);
+      snapshotBackup('before-import');
       if(readOnly&&unreadable) {$('#import-result').textContent='Export your unreadable saved data first, then use Clear this browser’s notebook before restoring.';return;}
       const merged=validateBackup(JSON.parse(JSON.stringify(state)));
       for(const k of ['found','favorites','revealed'])merged[k]=[...new Set([...merged[k],...incoming[k]])];
@@ -577,15 +732,15 @@
       const existing=new Set(merged.pins.map(p=>p.id));for(const pin of incoming.pins)if(!existing.has(pin.id)){if(merged.pins.length>=500)throw new Error('Too many private pins to merge. Export your current notebook first.');merged.pins.push(pin);existing.add(pin.id);}
       merged.plan=[...new Set([...merged.plan,...incoming.plan])].slice(0,30);state=validateBackup(merged);const saved=persist();base=state.settings.baseMap||'fieldnotes';
       if (mapReady) { for (const b of BASES) map.setLayoutProperty('base-'+b, 'visibility', b === base ? 'visible' : 'none'); const def=baseDef(); map.setMinZoom(def.minZoom); map.setMaxZoom(def.maxZoom); map.setMaxBounds(baseBounds()); const fnb=config.bases.fieldnotes[state.settings.day ? 'day' : 'night']; map.getSource('base-fieldnotes').setTiles([fnb.tileUrl]); syncBaseChrome(); }
-      buildPinsPanel();render();$('#import-result').textContent=saved?'Backup merged. Your existing notes were kept.':'Backup merged for this session. Download a backup: browser saving is unavailable.';
+      buildPinsPanel();buildRail();render();renderBackups();$('#import-result').textContent=saved?'Backup merged. Your existing notes were kept.':'Backup merged for this session. Download a backup: browser saving is unavailable.';
     } catch(err) {$('#import-result').textContent='Import not completed: '+err.message;}
     finally {e.target.value='';}
   };
-  $('#reset-data').onclick=()=>{if(!confirm('Clear only this browser’s Fieldnotes notebook? Export a backup first. This cannot be undone here.'))return;try{localStorage.removeItem(KEY);readOnly=false;unreadable='';state=fresh();base='fieldnotes';const saved=persist();if(saved){$('#storage-warning').hidden=true;$('#save-status').textContent='Saved in this browser · no account';}$('#export-raw').hidden=true;$('#data-dialog').close();selected=null;$('#details').hidden=true;
+  $('#reset-data').onclick=()=>{if(!confirm('Clear only this browser’s Fieldnotes notebook? Export a backup first. A snapshot is saved automatically before clearing.'))return;snapshotBackup('before-reset');try{localStorage.removeItem(KEY);readOnly=false;unreadable='';state=fresh();base='fieldnotes';const saved=persist();if(saved){$('#storage-warning').hidden=true;$('#save-status').textContent='Saved in this browser · no account';}$('#export-raw').hidden=true;$('#data-dialog').close();selected=null;$('#details').hidden=true;
     if (mapReady) { for (const b of BASES) map.setLayoutProperty('base-'+b, 'visibility', b === base ? 'visible' : 'none'); const def=baseDef(); map.setMinZoom(def.minZoom); map.setMaxZoom(def.maxZoom); map.setMaxBounds(baseBounds()); const fn=config.bases.fieldnotes.day; map.getSource('base-fieldnotes').setTiles([fn.tileUrl]); syncBaseChrome(); }
-    buildPinsPanel();render();toast(saved?'This browser’s notebook was cleared.':'Notebook cleared for this session. Export future changes to keep them.');}catch{toast('Browser storage is unavailable. Your saved data was not changed.');}};
+    buildPinsPanel();buildRail();render();toast(saved?'This browser’s notebook was cleared.':'Notebook cleared for this session. Export future changes to keep them.');}catch{toast('Browser storage is unavailable. Your saved data was not changed.');}};
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){stopPinMode();closeSearchResults();if(!document.querySelector('dialog[open]')){closeDetails();$('.workspace').classList.remove('browse-open');}}if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&!document.querySelector('dialog[open]')){e.preventDefault();$('.workspace').classList.add('browse-open');$('#search').focus();}});
-  window.addEventListener('hashchange',()=>{const id=new URLSearchParams(location.hash.slice(1)).get('place');if(id&&validId(id))selectPlace(id);});
+  window.addEventListener('hashchange',()=>{const params=new URLSearchParams(location.hash.slice(1));if(params.get('transfer')){intakeTransfer();return;}const id=params.get('place');if(id&&validId(id))selectPlace(id);});
   window.addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{state=validateBackup(JSON.parse(e.newValue));render();toast('Notebook updated from another tab.');}catch{toast('Another tab saved unreadable data. This view was kept.');}});
 
   /* ---------- story & crime: missions, missables, robbery, codes ----------
@@ -600,6 +755,20 @@
     box.addEventListener('change', () => { toggle('found', id); renderStory(); });
     return box;
   }
+  function applyStoryFilter() {
+    const box = $('#story-chapters'); if (!box) return;
+    const q = storyNameFilter.trim().toLowerCase();
+    box.querySelectorAll('.story-chapter').forEach(det => {
+      let vis = 0;
+      det.querySelectorAll('.story-row').forEach(row => {
+        const hit = !q || (row.dataset.missionName || '').includes(q);
+        row.style.display = hit ? '' : 'none';
+        if (hit) vis++;
+      });
+      det.style.display = (!q || vis) ? '' : 'none';
+      if (q && vis) det.open = true;
+    });
+  }
   function renderStoryChapters() {
     const box = $('#story-chapters'); if (!box || !storyData) return;
     box.replaceChildren();
@@ -607,21 +776,46 @@
     const mandatory = d.missions.filter(m => m.kind === 'mandatory');
     const done = mandatory.filter(m => has('found', m.id)).length;
     box.append(make('p','story-note', 'Story progress · ' + done + '/' + mandatory.length + ' mandatory missions ticked. ' + d.countNote));
+    {
+      const picker = make('div','story-picker');
+      const sel = make('select','story-chapter-select'); sel.setAttribute('aria-label','Jump to a chapter');
+      const opt0 = make('option','', 'Jump to chapter…'); opt0.value = ''; sel.append(opt0);
+      for (const ch of d.chapters) { const o = make('option','', ch.order === 0 ? ch.name : ch.name + ': ' + ch.title); o.value = ch.id; sel.append(o); }
+      sel.addEventListener('change', () => {
+        if (!sel.value) return;
+        const det = box.querySelector('.story-chapter[data-chapter-id="' + sel.value + '"]');
+        if (det) { det.style.display = ''; det.open = true; det.scrollIntoView({ block: 'start' }); }
+      });
+      const inp = make('input','story-filter'); inp.type = 'search'; inp.placeholder = 'Filter missions by name…'; inp.setAttribute('aria-label','Filter missions by name');
+      inp.value = storyNameFilter;
+      inp.addEventListener('input', () => { storyNameFilter = inp.value; applyStoryFilter(); });
+      picker.append(sel, inp);
+      box.append(picker);
+    }
     for (const ch of d.chapters) {
       const list = d.missions.filter(m => m.chapter === ch.id);
       if (!list.length) continue;
       const det = make('details','story-chapter');
+      det.dataset.chapterId = ch.id;
       const man = list.filter(m => m.kind === 'mandatory');
       const manDone = man.filter(m => has('found', m.id)).length;
       const sum = make('summary','', (ch.order === 0 ? ch.name : ch.name + ': ' + ch.title) + ' · ' + manDone + '/' + man.length + ' mandatory');
       det.append(sum);
       det.append(make('p','story-summary', ch.summary));
+      if (ch.id === 'chapter-1' || ch.id === 'chapter-2') {
+        const wl = make('a','story-walkthrough-link', 'Read the full ' + ch.name + ' walkthrough →');
+        wl.href = 'missions/' + ch.id + '-walkthrough.html';
+        det.append(wl);
+      }
       for (const m of list) {
         const row = make('div','story-row' + (has('found', m.id) ? ' is-done' : ''));
+        row.dataset.missionName = m.name.toLowerCase();
         row.append(tickRow(m.id));
         const body = make('div','story-row-body');
         const head = make('div','story-row-head');
-        head.append(make('span','story-row-name', m.name));
+        const nameLink = make('a','story-row-link story-row-name', m.name);
+        nameLink.href = 'missions/' + m.id + '.html';
+        head.append(nameLink);
         if (m.kind === 'optional') head.append(make('span','story-flag','Optional'));
         if (m.ponr) head.append(make('span','story-flag flag-ponr','Point of no return'));
         if (m.character) head.append(make('span','story-flag','Play as ' + m.character));
@@ -635,6 +829,7 @@
       }
       box.append(det);
     }
+    applyStoryFilter();
     const src = make('details','source-section'); src.append(make('summary','','Sources'));
     for (const s of d.sources) src.append(sourceLink(s.url, s.title + ' — ' + s.author));
     box.append(src);
@@ -690,6 +885,8 @@
       det.append(make('h4','','Steps')); const steps = make('ol','story-list'); for (const x of t.steps) steps.append(make('li','', x)); det.append(steps);
       det.append(make('h4','','Escape')); det.append(make('p','story-note-text', t.escape));
       card.append(det);
+      if (t.locatedNote) card.append(make('p','story-meta', t.locatedNote));
+      if (t.located && t.located.length) { const ul = make('ul','story-list'); for (const l of t.located) { const li = make('li'); const b = make('button','secondary-button','Show on map: ' + l.name); b.onclick = () => { const dlg = $('#story-dialog'); if (dlg.open) dlg.close(); selectPlace(l.id); }; li.append(b); if (l.note) li.append(document.createTextNode(' ' + l.note)); ul.append(li); } card.append(ul); }
       const tools = make('div','detail-tools');
       if (t.guideId) { const b = make('button','secondary-button','Open the Fieldnotes guide'); b.onclick = () => { const dlg = $('#story-dialog'); if (dlg.open) dlg.close(); selectPlace(t.guideId); }; tools.append(b); }
       if (t.pinMatch) { const b = make('button','secondary-button','Places on the map'); b.onclick = () => showMatchesOnMap(t.pinMatch.pattern, t.pinMatch.label + ' — names from the community dataset; not a verified target list.'); tools.append(b); }
@@ -710,6 +907,9 @@
     box.append(make('h3','story-h','Wanted / Heat — how escapes work'));
     box.append(make('p','story-note-text', d.heat.intro));
     for (const s of d.heat.steps) { const p = make('p','story-note-text'); p.append(make('strong','', s.title + '. '), document.createTextNode(s.detail)); box.append(p); }
+    const locatedList = (items, note) => { const ul = make('ul','story-list'); for (const l of items) { const li = make('li'); const b = make('button','secondary-button','Show on map: ' + l.name); b.onclick = () => { const dlg = $('#story-dialog'); if (dlg.open) dlg.close(); selectPlace(l.id); }; li.append(b); if (l.note) li.append(document.createTextNode(' ' + l.note)); ul.append(li); } if (note) box.append(make('p','story-note-text', note)); box.append(ul); };
+    if (d.locatedFences && d.locatedFences.length) { box.append(make('h3','story-h','Fences we can point to')); locatedList(d.locatedFences, d.locatedFencesNote); }
+    if (d.paynSprayLocated && d.paynSprayLocated.length) { box.append(make('h3','story-h','Pay ’n’ Spray — located')); locatedList(d.paynSprayLocated, d.paynSprayLocatedNote); }
   }
   function renderStoryCodes() {
     const box = $('#story-codes'); if (!box || !storyData) return;
@@ -747,6 +947,8 @@
     for (const name of ['chapters','missables','robbery','codes']) $('#story-' + name).hidden = name !== b.dataset.storyTab;
   });
   document.querySelectorAll('.story-open').forEach(b => b.onclick = () => { renderStory(); $('#story-dialog').showModal(); });
+  const menuNotebook = $('#menu-notebook');
+  if (menuNotebook) menuNotebook.addEventListener('click', e => { e.preventDefault(); const b = document.querySelector('.main-nav [data-view="notebook"]'); if (b) b.click(); window.scrollTo({ top: 0 }); });
 
   async function load() {
     try {
@@ -760,6 +962,9 @@
       const areas=new Map();for(const p of catalog)if(p.position||p.category==='region')areas.set(p.areaKey,p.position?p.region:p.name);
       for(const [value,label] of [...areas].sort((a,b)=>a[1].localeCompare(b[1]))) {const option=make('option','',label);option.value=value;$('#area-select').append(option);}
       refreshIndex();
+      buildRail();
+      maybeDailySnapshot();
+      intakeTransfer();
       renderStory();
       createMap();
       ready=true;
