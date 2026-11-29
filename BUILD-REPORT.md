@@ -161,3 +161,183 @@ Built from the best-guide-site research roadmap (items A1, A3, B1+B2, C4) and th
 - **Offline**: the four new data files joined the `prepare-offline.mjs` hash inputs and the service-worker CORE list. Cache restamped to `leonida-fieldnotes-961947fa87cae408`. `premium.js` untouched (sha256 b2a37edcea80a792…); `community.json` untouched (a6ddcb11bffae1e4…).
 - **QA** (`qa-phase1.mjs`, headless Chromium/WebGL2, local server): map renders, 4,883 places, zero storage warnings; dialog opens with 6 chapter sections / 96 mission rows; a mission tick and a missable tick wrote into `leonida-fieldnotes:v1`'s `found` list with the state shape unchanged (same 10 keys) and survived a reload (progress 0/90 → 1/90); robbery tab renders 9 cards incl. Heat and Randy figures; codes tab shows 092319, the randomised-safes entry and the Key Cloner; "Places on the map" closes the dialog and filters to the 9 name-matched pawn places; deep link `#place=community-b2` still opens Akoya Condominium. Two resource errors in the headless run were `ERR_TUNNEL_CONNECTION_FAILED` on remote GTADB photo URLs (the sandbox browser proxy path; the same URLs return 200 via curl, and the app removes failed photo figures by design) — no app-code errors.
 - **Not yet published**: the publish step is the standing Mac → ChatGPT "Publish site update" route, which needs a Mac-driving agent; the verified package is `~/workspace/leonida-fieldnotes-v2-phase1.zip`. Live still serves cache `leonida-fieldnotes-18dfb8def2dbd532` until that publish lands and is verified from the VM.
+
+
+---
+
+# Phase 2 — Critique Fix Pass (built 2026-11-28, cache leonida-fieldnotes-f6877ea9c24ef07b)
+
+Answers Grok's brutal critique (research/grok-brutal-critique-2026-11-28.md) and Sean's
+"it's confusing — there needs to be a menu to select missions" note. Builders:
+scripts/page-template.mjs (shared template), scripts/build-phase1.mjs (rewritten on the
+template), scripts/build-phase2.mjs (new). QA: qa-phase2.mjs.
+
+## What shipped in the build
+
+1. **Unified menu everywhere** — Map · Missions · Robbery · Missables · Codes · Secrets ·
+   Guides · Vehicles · Notebook, identical markup/order on the app (index.html .site-menu)
+   and every static page (template .main-menu), including a nav-unification pass over the
+   215 v1-generated pages (acts/, guides/, tips/, privacy.html) that previously carried a
+   different 4-link nav. Secrets is a first-class menu entry landing on a new index.
+   Notebook in the app menu switches to the notebook view; on static pages it links to
+   the app (/#notebook — the app ignores unknown hashes, lands on the map; the notebook
+   is one tap from there).
+2. **Mission picker** — Missions hub: chapter tabs (Prologue + Ch.1–5) each listing that
+   chapter's missions in order, rows anchored to chapter-page mission ids, plus a
+   name filter that searches across all chapters. In-app "Story & crime" dialog: chapter
+   jump select + name filter, mission names are links to chapter-page anchors, Ch.1/Ch.2
+   walkthrough links inside the chapter sections. Two taps to any mission, mobile too.
+3. **Walkthroughs** — missions/chapter-1-walkthrough.html and chapter-2-walkthrough.html:
+   original prose folded from Baxter's route cards (mission order, gates, codes,
+   missables, the Fontana Coquette '64 free-registration play, Moses' six-job table at
+   $18,610), spoiler-gated headers, prep boxes, numbered steps, PONR warnings before
+   Tourist Trap / Checking Out, "Things to Do Next" closes. Linked from chapter hubs,
+   the missions hub, and the dialog.
+4. **Answer pages** — missions/how-many-missions.html (91 vs 93 reconciliation table +
+   the 118 denominator warning + FAQ), missions/how-long-to-beat.html (60–80h story,
+   ~200h platinum, full needed-vs-total 100% table: 15/18 sets, 100/125 flamingos,
+   300/397 stunts, 100/255 animals, 200/277 vehicles, 70/80 challenges),
+   robbery/how-to-make-money-fast.html (chapter-gated ladder, Moses $18,610, vaults
+   ~$205K end-Ch.4, Randy $30K+/car with the no-verified-total honesty box, ATM $104K/hr
+   labelled single-source). Answer-first boxes, FAQ sections with FAQPage JSON-LD,
+   "Checked 2026-11-28" stamps, fact tiers preserved exactly.
+5. **Featured vehicles** — guides/featured-vehicles.html: Coquette '64 (tracker None,
+   firsthand-resolved), Penumbra FF '97, FR36 with stat block (reported tier), Kamacho
+   (single-source), Spiderweb Coquette, Cheetah '95 (Ultimate-only), Ganado starter;
+   WAiNK scan + registration explainer; tracker-tier → buyer routing table. Scoped
+   honestly as featured, with the 277-model full count stated as the tracked total.
+6. **Secrets index** — secrets/index.html generated from guides.json (29 Easter-egg +
+   25 hidden-location entries), tier-labelled, unpinned rule restated.
+7. **SEO pass** — unique title + meta description on every Phase 1/2 page, OG tags
+   (og:site_name added), honest JSON-LD only (WebSite on the app, ItemList on hubs,
+   FAQPage where a real FAQ exists — no ratings/reviews), internal linking
+   hub ↔ walkthrough ↔ missables ↔ robbery ↔ codes, sitemap regenerated at 242 URLs.
+
+## Data reconciliation note
+
+missions.json holds 96 records: 90 mandatory listed + 6 optional. The headline 91st
+mandatory mission is Chapter 3's 26th — reported by count in every source, named in
+none. Every surface (hub, chapter page, how-many page) discloses this rather than
+inventing a name. The dialog progress line counts listed mandatory (…/90) accurately.
+
+## QA (qa-phase2.mjs, headless Chromium + local server)
+
+- Routes 21/21 return 200 (all new pages + Phase 1 surfaces + data + sw.js + sitemap).
+- Nav identical (9 labels, same order) across 10 page types: app, hub, walkthrough,
+  money page, secrets, vehicles, v1 guide page, v1 act page, tips, privacy.
+- App boots: WebGL canvas live, 4,883 places, 9 menu links, no storage warning.
+- Dialog picker: filter isolates a mission by name, chapter jump opens the chapter,
+  96 mission row-links with correct chapter-page anchors, 2 walkthrough links.
+- Hub picker: 6 tabs / 6 lists, tab switch + cross-chapter filter + anchors verified.
+- Notebook ticks persist (setItem write contains the ticked id; tick survives reload;
+  storage key/shape untouched — premium.js sha256 b2a37edc… and community.json
+  a6ddcb11… byte-identical to Phase 1).
+- Deep link /#place=community-b2 still opens the right place. Zero app console errors
+  (2 ERR_TUNNEL entries are the sandbox photo proxy, same as Phase 1).
+
+## Distribution state
+
+- GitHub: all 250 changed text files pushed to seanebones-lang/leonida-fieldnotes-v2
+  main in 5 batches (fad7ea95, 590241ba, 920c5bec, ac69f353, b9c65e00).
+- Zip: ~/workspace/leonida-fieldnotes-v2-phase2.zip (811 files, 19.7 MB, Phase 1
+  exclusions). **Publish via the Mac Safari ChatGPT route and live verification were
+  still outstanding when this report was appended** — the expected live cache id after
+  publish is leonida-fieldnotes-f6877ea9c24ef07b.
+
+## Phase 3 — best-guide build (shipped 2026-11-28 evening, live-verified)
+
+Built from the gap research's ranked list (winners' navigation skeleton, notebook trust
+hardening, trophy-roadmap and patch-tracker genre formats, robbery location honesty),
+answering the Claude and Grok critiques. Live cache id:
+**leonida-fieldnotes-3953f3dda2312418**. GitHub batches cf92928a, ada32e932, 5520bd2e
+(+ this report batch). Published through the standing ChatGPT route (Phase 3 zip =
+dist contents at root, 900 files); live sw.js matched the local stamp before the
+smoke test ran.
+
+1. **Rail rebuild (app).** The flat filter-chip row is gone. In its place: a grouped
+   category rail (Discoveries / Wheels & work / Money & trade / The world / Mine) with
+   found/total counts inside the rail, per-row "Only" isolate (row name) and visibility
+   switch — all driving the existing `state.pinOff` category state, kept in sync with
+   the map pins panel and the More dialog (one state, three controls). Header controls:
+   **Next unticked** (nearest unticked positioned place to the selection/map centre),
+   **Hide found**, **100%-only** (sourced guides minus region/area entries), and the
+   **Verified core** toggle. Search results jump straight to a place, as before.
+2. **Server-rendered hub/homepage.** The app page now carries a real content section
+   under the map: quick answers (91 missions · 60–80h · current version 01.002.002 ·
+   4,883 places / 167 verified guides), a collection index, essentials and latest
+   changes — plain HTML for crawlers. Plus a server-rendered page per category
+   (22: every community category + the guide-only categories), places grouped by
+   area with deep links, guides listed alongside.
+3. **Notebook safety.** Exports are now a versioned v2 envelope
+   (`format:'fieldnotes-notebook', formatVersion:2, checksum` = FNV-1a over the
+   notebook JSON) around the **unchanged** notebook state object — the storage key,
+   state shape and validateBackup path are untouched, and v1 backups still import.
+   Imports verify the checksum, then merge (never overwrite), and snapshot first.
+   Rolling local snapshots (max 3, separate storage key): daily on load, before
+   import / reset / restore, with a restore UI. Progress transfers between devices
+   by link or QR code (vendored qrcode-generator 1.4.4, MIT; payload = found +
+   favorites only, merged on arrival via load or hashchange, hash cleaned after).
+   The permanent-ID / never-break-a-tick promise is published in the data dialog,
+   the About dialog and the changelog.
+4. **Trophy roadmap** (`guides/trophy-roadmap.html`): the genre's 10-field header
+   (4/10 · ~200h · 55 trophies 1/2/6/46 · online 0 · glitched 0 · difficulty n/a ·
+   hardest = A Long Road · min playthroughs 1 · 19 Nov 2026), three timed phases,
+   Timer-Savers, the thresholds table, and the Balcony Meditation trophy
+   (Positive Mental Attitude) carried as **DISPUTED** — PowerPyx + KeenGamer
+   "potentially missable" vs NerdSnack "none" — with the safe play stated and an
+   in-game settlement promised.
+5. **Patch tracker** (`updates/`): quick-answer header (current 01.002.002),
+   version table (01.002.002 / 01.002.001 / 01.002.000 with the two note-less
+   updates kept visibly unexplained), the 7 official fixes each labelled Official,
+   outlet-reported sizes labelled reported, a "what the patch did NOT fix" section
+   (launch money glitch still working — reported, single-source chain), a "still
+   unknown" section, and "last checked 2026-11-28 against [named sources]".
+6. **Per-mission pages — all 96** (`missions/<mission-id>.html`), Chapter 3's 25
+   included: spoiler-gated brief where a sourced note exists; where none exists
+   the page says so plainly and carries the verified facts only — **no invented
+   steps anywhere**. Rewards/unlocks/PONR facts table, walkthrough cross-links
+   (Ch.1/2), missables tied to the mission (inside / closes-at, mapped from the
+   missables dataset), Things to Do Next, Article JSON-LD dated 2026-11-28.
+   Registered in the hub picker, the in-app story dialog (name links now open the
+   mission page) and the sitemap.
+7. **Robbery located subset.** `robbery.json` gained located data counted firsthand
+   from the open datasets: jewellery **2 of 20**, pawn **5 of 15**, fences 7
+   fence-tagged records, Pay 'n' Spray **2 of 19** (the control case), and explicit
+   "located 0" notes with reasons for payday loans, hideouts, vaults and bank jobs
+   (the ~10 dataset bank branches are real-world landmark names, NOT identified
+   jobs — listed as none rather than guessed). Every robbery page (static + in-app
+   dialog) carries its "located X of N" label and Show-on-map buttons. No invented
+   coordinates; no approximate placements were needed or used.
+8. **Verified-core map layer.** New notebooks open on the core: the 167 sourced
+   guides (+ the user's own pins), with the 4,716-pin community dataset behind the
+   Verified core toggle in the rail. The verified count is stated on the homepage.
+   Existing notebooks are unaffected (the setting defaults on; their stored data
+   is byte-identical in shape).
+9. **Changelog** (`changelog/`): dated entries for v2 launch + Phases 1–3, byline
+   Baxter McDonnell · NextEleven, and the note that per-page dates come from each
+   page's data file — no blanket stamp. Trophy / Updates / Changelog links added
+   to every template page footer (the 9-item main menu is unchanged).
+
+Data notes: community.json was verified byte-identical between the local tree and
+the live site before packaging (no GTADB refresh had landed). premium.js untouched
+(sha256 b2a37edc…). The rail intentionally has no "region" row: region/area guides
+were never a pinnable category in the app's CATS system (the area picker covers
+them); the Only-isolate result sets therefore keep region guides visible, matching
+the pre-Phase-3 pins-panel semantics.
+
+QA: `qa-phase3.mjs` locally and `qa-phase3-livebrowser.mjs` against the live bytes
+(the sandbox's headless Chrome has no direct egress, so live bytes were exercised
+through a local reverse proxy — scripts/live-proxy.mjs — after direct fetch checks
+confirmed the content). Live results: all **363 sitemap routes 200**; cache id
+match; menu identical (9 labels) on the app and sampled inner pages incl. all new
+page types; hub picker live (chapter tabs + name filter → per-mission page);
+dialog picker live (mission name → own page); v1 notebook seeded → loads with
+ticks intact and core default on; rail groups/counts render; Only isolate;
+100%-only drops region guides (167→156); core off reveals 4,883; Next unticked
+opens a place; v2 export checksum verified; import round-trip restores ticks and
+takes its pre-import snapshot; QR renders as SVG; transfer merges via both fresh
+load and hashchange with the hash cleaned; deep link #place= opens details;
+zero app console errors (the only error-class entries were the sandbox's
+ERR_TUNNEL photo-proxy fetches, one QA-stub blob artifact, and Cloudflare
+challenge-platform POSTs 405ing against the GET-only test proxy — all artifacts
+of the test rig, none from the app).
