@@ -155,3 +155,12 @@ MapLibre GL JS is BSD-3-Clause; its license is bundled in
 from the MapLibre demo-tile font service (fonts: Google Noto Sans, OFL).
 Tile JPGs and `dist/assets/og-image.jpg` are binary assets that live outside
 this repository (the push tooling carries text only), exactly as in v1.
+
+---
+
+## Built by NextEleven
+
+Leonida Fieldnotes is a fan project from NextEleven, the studio behind
+**FirstRing**, a managed AI front desk that answers a business's calls, books
+appointments, and sends a summary after every call — from $49/month plus setup:
+**[nexteleven.dev/frontdesk](https://www.nexteleven.dev/frontdesk)**
